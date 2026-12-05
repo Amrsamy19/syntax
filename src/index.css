@@ -430,9 +430,9 @@
 .section-heading {
   margin-bottom: var(--space-32);
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-32);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .section-heading h2 {
@@ -504,16 +504,62 @@
 }
 
 .language-card.ts .language-icon,
+.overview-hero.js .overview-icon {
+  background: #f7df1e;
+  color: #000000;
+}
+
 .overview-hero.ts .overview-icon {
-  background: var(--ts);
+  background: #3178c6;
   color: #ffffff;
 }
 
 .language-card.py .language-icon,
 .overview-hero.py .overview-icon {
-  background: var(--surface-2);
-  color: var(--text-muted);
-  border: 1px solid var(--border-strong);
+  background: rgba(55, 118, 171, 0.16);
+  border: 1px solid rgba(55, 118, 171, 0.35);
+}
+
+.overview-hero.react .overview-icon {
+  background: rgba(97, 218, 251, 0.14);
+  color: #61dafb;
+  border: 1px solid rgba(97, 218, 251, 0.28);
+}
+
+.overview-hero.next .overview-icon {
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.overview-hero.tw .overview-icon {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.overview-hero.html .overview-icon {
+  background: rgba(227, 79, 38, 0.15);
+  color: #e34f26;
+  border: 1px solid rgba(227, 79, 38, 0.3);
+}
+
+.overview-hero.go .overview-icon {
+  background: rgba(0, 173, 216, 0.14);
+  color: #00add8;
+  border: 1px solid rgba(0, 173, 216, 0.28);
+}
+
+.overview-hero.rs .overview-icon {
+  background: rgba(247, 76, 0, 0.14);
+  color: #f74c00;
+  border: 1px solid rgba(247, 76, 0, 0.28);
+}
+
+.overview-hero.sql .overview-icon {
+  background: rgba(168, 85, 247, 0.15);
+  color: #a855f7;
+  border: 1px solid rgba(168, 85, 247, 0.3);
 }
 
 .soon-label {

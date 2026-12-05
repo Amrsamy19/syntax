@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Icon from "@/components/Icon";
 import { LanguageProgress } from "@/components/InteractiveTopicWidgets";
+import TechIcon from "@/components/TechIcon";
 import { DifficultyBadge } from "@/components/UI";
 import { languageCodeToSlug, languageSlugToCode } from "@/data/docsData";
 import { getDocsData } from "@/lib/docsService";
@@ -100,7 +101,9 @@ export default async function LanguagePage({
       </div>
 
       <section className={`overview-hero ${langRecord.shortCode}`}>
-        <span className="overview-icon">{langRecord.shortCode.toUpperCase()}</span>
+        <span className="overview-icon" aria-label={langRecord.name}>
+          <TechIcon language={langRecord.shortCode} size={42} />
+        </span>
         <div>
           <span className="kicker">{langRecord.tagline}</span>
           <h1>

@@ -59,7 +59,7 @@ jobs:
         env:
           PAYLOAD_ADMIN_EMAIL: ci-admin@syntax.dev
           PAYLOAD_ADMIN_PASSWORD: ci-admin-password-123
-        run: pnpm seed
+        run: npx tsx src/seed/index.ts
       - name: Run Playwright E2E tests
         run: npx playwright test
       - name: Run Lighthouse CI
