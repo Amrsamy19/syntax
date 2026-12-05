@@ -11,7 +11,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; language: string; section: string; topic: string }>;
 }): Promise<Metadata> {
   const { locale, language, section, topic: topicSlug } = await params;
-  if (language !== "javascript" && language !== "typescript") {
+  if (language !== "javascript" && language !== "typescript" && language !== "python") {
     return { title: "Topic not found | Syntax" };
   }
   const typedLocale = (locale === "ar" ? "ar" : "en") as Locale;
@@ -23,7 +23,8 @@ export async function generateMetadata({
   );
   if (!found) return { title: "Topic not found | Syntax" };
 
-  const langName = langCode === "js" ? "JavaScript" : "TypeScript";
+  const langName =
+    langCode === "js" ? "JavaScript" : langCode === "py" ? "Python" : "TypeScript";
   return {
     title: `${found.title} | ${langName} | Syntax`,
     description: found.summary,
@@ -36,7 +37,7 @@ export default async function TopicRoutePage({
   params: Promise<{ locale: string; language: string; section: string; topic: string }>;
 }) {
   const { locale, language, section, topic: topicSlug } = await params;
-  if (language !== "javascript" && language !== "typescript") {
+  if (language !== "javascript" && language !== "typescript" && language !== "python") {
     notFound();
   }
 

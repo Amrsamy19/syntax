@@ -110,6 +110,9 @@ test.describe("Syntax Docs E2E", () => {
 
     await page.goto("/en/cheatsheets");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Quick Cheat Sheets");
+    await expect(page.getByRole("button", { name: /All \(12\)/ })).toBeVisible();
+    await page.getByRole("searchbox", { name: "Filter cheat sheets..." }).fill("Generics");
+    await expect(page.getByRole("heading", { name: "Generics & keyof Constraints" })).toBeVisible();
 
     await page.goto("/en/python/basics/py-variables");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Variables & Dynamic Types");

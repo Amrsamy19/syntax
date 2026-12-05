@@ -158,6 +158,9 @@ export const uiCopy: Record<
     diagramStepPrefix: string;
     loadingPython: string;
     exportSnap: string;
+    openInPlayground: string;
+    printCheatSheet: string;
+    searchCheatSheets: string;
   }
 > = {
   en: {
@@ -284,6 +287,9 @@ export const uiCopy: Record<
     diagramStepPrefix: "Step",
     loadingPython: "Loading Python runtime...",
     exportSnap: "Snap PNG",
+    openInPlayground: "Try in Playground",
+    printCheatSheet: "Print",
+    searchCheatSheets: "Filter cheat sheets...",
   },
   ar: {
     skipToContent: "تخطي إلى المحتوى",
@@ -409,5 +415,8 @@ export const uiCopy: Record<
     diagramStepPrefix: "خطوة",
     loadingPython: "جارٍ تحميل بيئة بايثون...",
     exportSnap: "تصدير صورة",
+    openInPlayground: "جرّب في ساحة التجربة",
+    printCheatSheet: "طباعة",
+    searchCheatSheets: "تصفية الملخصات...",
   },
 };

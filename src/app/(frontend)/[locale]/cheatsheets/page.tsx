@@ -18,7 +18,12 @@ export default async function CheatSheetsPage({
   const bundle = await getDocsData(typedLocale);
 
   return (
-    <DocsShell locale={typedLocale} languages={bundle.languages} sections={bundle.sections} topics={bundle.topics}>
+    <DocsShell
+      locale={typedLocale}
+      languages={bundle.languages}
+      sections={bundle.sections}
+      topics={bundle.topics}
+    >
       <CheatSheetsClient locale={typedLocale} />
     </DocsShell>
   );
