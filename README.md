@@ -63,13 +63,13 @@ flowchart LR
    DATABASE_URI=postgresql://...
    PAYLOAD_SECRET=your-secret-key
    ```
-3. **Seed Neon PostgreSQL** (36 EN/AR topics, sections, languages):
+3. **Seed Neon PostgreSQL** (64 EN/AR topics, sections, languages):
    ```bash
-   npm run seed
+   pnpm seed
    ```
 4. **Start the dev server**:
    ```bash
-   npm run dev
+   pnpm dev
    ```
    Open `http://localhost:8443/en` (or `/ar` for Arabic RTL, `/admin` for Payload CMS).
 
@@ -78,9 +78,9 @@ flowchart LR
 ## Testing & CI
 
 Every push and PR to `main` runs [.github/workflows/ci.yml](.github/workflows/ci.yml):
-1. **Typecheck**: `npx tsc --noEmit`
-2. **Unit & Security Tests with V8 Coverage** (`npm run test:coverage` — **31/31** tests passing across 7 suites: `docs`, `security`, `search`, `sandboxRunner`, `pythonRunner`, `codeSnap`, `progressSync`):
+1. **Typecheck**: `pnpm exec tsc --noEmit`
+2. **Unit & Security Tests with V8 Coverage** (`pnpm test:coverage` — **31/31** tests passing across 7 suites: `docs`, `security`, `search`, `sandboxRunner`, `pythonRunner`, `codeSnap`, `progressSync`):
    - Overall measured V8 coverage: **77.24% Stmts / 60.48% Branch / 80.64% Funcs / 79.63% Lines** (`96.77%` data, `87.01%` lib, `98.05%` `codeSnap`, `88.70%` `pythonRunner`, `86.88%` `sandboxRunner`, `80.48%` `progressSync`, `95.45%` `transpileRateLimit`).
-3. **Production Build**: `npx next build`
-4. **Playwright E2E** (`npx playwright test` — **8/8** passing): Responsive zero-overflow checks (`320px`, `768px`, `1024px`, `1440px`), JS/TS/Python topics, Arabic RTL, `⌘K` search, `/admin`, Playground, Compare mode, Coding Challenges, Visual Diagrams, Cheat Sheets, and Sandbox Hardening (timeouts, truncation, network/storage isolation).
+3. **Production Build**: `pnpm build`
+4. **Playwright E2E** (`pnpm exec playwright test` — **8/8** passing): Responsive zero-overflow checks (`320px`, `768px`, `1024px`, `1440px`), JS/TS/Python topics, Arabic RTL, `⌘K` search, `/admin`, Playground, Compare mode, Coding Challenges, Visual Diagrams, Cheat Sheets, and Sandbox Hardening (timeouts, truncation, network/storage isolation).
 5. **Lighthouse CI** (`.lighthouserc.json`): Budgets for Performance ≥ 90 and Accessibility ≥ 95 across `/en`, `/ar`, `/en/playground`, and `/en/cheatsheets`.
