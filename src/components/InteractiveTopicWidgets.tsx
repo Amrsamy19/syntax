@@ -997,9 +997,14 @@ export function TopicInteractiveChrome({
     }
   };
 
-  const langSections = sections
-    .filter((s) => s.language === topic.language)
-    .sort((a, b) => a.order - b.order);
+  const langSections = Array.from(
+    new Map(
+      sections
+        .filter((s) => s.language === topic.language)
+        .sort((a, b) => a.order - b.order)
+        .map((s) => [s.slug, s])
+    ).values()
+  );
 
   const publishedCount = topics.filter(
     (t) => t.language === topic.language && t.status === "published"
@@ -1012,9 +1017,13 @@ export function TopicInteractiveChrome({
       ? locale === "ar"
         ? "جافاسكربت"
         : "JavaScript"
-      : locale === "ar"
-        ? "تايب سكربت"
-        : "TypeScript";
+      : topic.language === "py"
+        ? locale === "ar"
+          ? "بايثون"
+          : "Python"
+        : locale === "ar"
+          ? "تايب سكربت"
+          : "TypeScript";
 
   const renderSidebar = (inDrawer = false) => (
     <>
@@ -1026,10 +1035,12 @@ export function TopicInteractiveChrome({
               <Icon name="x" size={18} />
             </button>
           </div>
-          <div className="drawer-language">
-            <span>{copy.docLanguageLabel}</span>
-            <LanguageSwitch language={topic.language} onChange={switchLanguage} compact />
-          </div>
+          {topic.language !== "py" && (
+            <div className="drawer-language">
+              <span>{copy.docLanguageLabel}</span>
+              <LanguageSwitch language={topic.language} onChange={switchLanguage} compact />
+            </div>
+          )}
         </>
       )}
 

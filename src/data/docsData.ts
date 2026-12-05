@@ -857,7 +857,7 @@ function buildTopic(bp: TopicBlueprint, lang: Language): Topic {
     },
   ];
 
-  if (bp.slug === "async-await") {
+  if (bp.slug === "promises-and-async") {
     blocks.push({
       id: `${lang}-diagram-event-loop`,
       type: "diagram",
@@ -871,7 +871,7 @@ function buildTopic(bp: TopicBlueprint, lang: Language): Topic {
       section: "what-it-is",
       kind: "closures",
     });
-  } else if (lang === "ts" && bp.slug === "narrowing") {
+  } else if (lang === "ts" && bp.slug === "type-narrowing") {
     blocks.push({
       id: `${lang}-diagram-narrowing`,
       type: "diagram",
@@ -880,7 +880,7 @@ function buildTopic(bp: TopicBlueprint, lang: Language): Topic {
     });
   }
 
-  if (bp.slug === "variables") {
+  if (bp.slug === "variables-and-constants") {
     blocks.push({
       id: `${lang}-challenge-variables`,
       type: "challenge",

@@ -103,7 +103,7 @@ test.describe("Syntax Docs E2E", () => {
     await page.getByRole("button", { name: "Bookmark" }).click();
     await expect(page.getByRole("button", { name: "Saved", exact: true })).toBeVisible();
 
-    await page.goto("/en/javascript/advanced/async-await");
+    await page.goto("/en/javascript/advanced/promises-and-async");
     await expect(page.getByText("Step 1 / 4")).toBeVisible();
     await page.getByRole("button", { name: "Next step" }).click();
     await expect(page.getByText("Step 2 / 4")).toBeVisible();
