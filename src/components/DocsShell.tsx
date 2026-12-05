@@ -4,10 +4,16 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   languageCodeToSlug,
+  type Language,
   type LanguageRecord,
   type SectionRecord,
   type Topic,
 } from "@/data/docsData";
+
+const TRACK_CATEGORIES: { id: string; en: string; ar: string; codes: Language[] }[] = [
+  { id: "languages", en: "Languages", ar: "اللغات", codes: ["js", "ts", "py", "go", "rs", "sql"] },
+  { id: "frontend", en: "Frontend & UI", ar: "الواجهات والأطر", codes: ["react", "next", "tw", "html"] },
+];
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useTheme } from "@/hooks/useTheme";
 import { uiCopy, type Locale } from "@/lib/i18n";
@@ -133,29 +139,38 @@ export default function DocsShell({
               <Icon name="chevron-down" size={14} />
             </button>
             {langMenuOpen && (
-              <div role="menu" aria-label={copy.languagesKicker} className="nav-dropdown-popover">
-                {languages
-                  .filter((l) => l.status === "published")
-                  .map((lang) => {
-                    const active = pathname.startsWith(`/${locale}/${lang.slug}`);
-                    return (
-                      <button
-                        key={lang.slug}
-                        type="button"
-                        role="menuitem"
-                        className={`nav-dropdown-item ${active ? "active" : ""}`}
-                        onClick={() => navigate(`/${locale}/${lang.slug}`)}
-                      >
-                        <LanguageBadge language={lang.shortCode} />
-                        <span>{lang.name}</span>
-                        {active && (
-                          <span className="ms-auto inline-flex text-ts">
-                            <Icon name="check" size={14} />
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
+              <div role="menu" aria-label={copy.languagesKicker} className="nav-dropdown-popover wide">
+                {TRACK_CATEGORIES.map((cat) => {
+                  const items = cat.codes
+                    .map((code) => languages.find((l) => l.shortCode === code && l.status === "published"))
+                    .filter((l): l is LanguageRecord => Boolean(l));
+                  if (items.length === 0) return null;
+                  return (
+                    <div key={cat.id} className="nav-dropdown-group">
+                      <div className="nav-dropdown-heading">{locale === "ar" ? cat.ar : cat.en}</div>
+                      {items.map((lang) => {
+                        const active = pathname.startsWith(`/${locale}/${lang.slug}`);
+                        return (
+                          <button
+                            key={lang.slug}
+                            type="button"
+                            role="menuitem"
+                            className={`nav-dropdown-item ${active ? "active" : ""}`}
+                            onClick={() => navigate(`/${locale}/${lang.slug}`)}
+                          >
+                            <LanguageBadge language={lang.shortCode} />
+                            <span>{lang.name}</span>
+                            {active && (
+                              <span className="ms-auto inline-flex text-ts">
+                                <Icon name="check" size={14} />
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -274,23 +289,32 @@ export default function DocsShell({
                 <span>{copy.homeBreadcrumb}</span>
               </button>
 
-              {languages
-                .filter((l) => l.status === "published")
-                .map((lang) => {
-                  const isActive = pathname.startsWith(`/${locale}/${lang.slug}`);
-                  return (
-                    <button
-                      key={lang.slug}
-                      type="button"
-                      className={`btn-secondary drawer-nav-btn ${isActive ? "nav-item-active" : ""}`}
-                      aria-current={isActive ? "page" : undefined}
-                      onClick={() => navigate(`/${locale}/${lang.slug}`)}
-                    >
-                      <LanguageBadge language={lang.shortCode} />
-                      <span>{lang.name}</span>
-                    </button>
-                  );
-                })}
+              {TRACK_CATEGORIES.map((cat) => {
+                const items = cat.codes
+                  .map((code) => languages.find((l) => l.shortCode === code && l.status === "published"))
+                  .filter((l): l is LanguageRecord => Boolean(l));
+                if (items.length === 0) return null;
+                return (
+                  <div key={cat.id} className="flex flex-col gap-1">
+                    <div className="nav-dropdown-heading">{locale === "ar" ? cat.ar : cat.en}</div>
+                    {items.map((lang) => {
+                      const isActive = pathname.startsWith(`/${locale}/${lang.slug}`);
+                      return (
+                        <button
+                          key={lang.slug}
+                          type="button"
+                          className={`btn-secondary drawer-nav-btn ${isActive ? "nav-item-active" : ""}`}
+                          aria-current={isActive ? "page" : undefined}
+                          onClick={() => navigate(`/${locale}/${lang.slug}`)}
+                        >
+                          <LanguageBadge language={lang.shortCode} />
+                          <span>{lang.name}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                );
+              })}
 
               <button
                 type="button"

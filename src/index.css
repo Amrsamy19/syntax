@@ -280,22 +280,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
-  height: 24px;
-  padding: 0 var(--space-8);
-  border-radius: var(--radius-sm);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
-  font-weight: 700;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 7px;
 }
 
 .lang-badge.js {
-  background: var(--js);
-  color: #2b210a;
+  background: #f7df1e;
+  color: #000000;
 }
 
 .lang-badge.ts {
-  background: var(--ts);
+  background: #3178c6;
   color: #ffffff;
 }
 
@@ -2735,43 +2732,52 @@
   animation: fade-up-in 240ms ease-out both;
 }
 
-/* Python accent variants */
+/* Brand-authentic tech badge variants */
 .lang-badge.py {
-  background: var(--py);
-  color: #ffffff;
+  background: rgba(55, 118, 171, 0.16);
+  border: 1px solid rgba(55, 118, 171, 0.35);
 }
 
-.lang-badge.react,
-.lang-badge.tw,
-.lang-badge.go {
-  background: var(--ts);
-  color: #ffffff;
-}
-
-.lang-badge.html,
-.lang-badge.rs {
-  background: var(--js);
-  color: #191a18;
+.lang-badge.react {
+  background: rgba(97, 218, 251, 0.14);
+  color: #61dafb;
+  border: 1px solid rgba(97, 218, 251, 0.28);
 }
 
 .lang-badge.next {
-  background: var(--text);
-  color: var(--bg);
-}
-
-.lang-badge.sql {
-  background: var(--py);
+  background: #111111;
   color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-.lang-badge.react,
-.lang-badge.next,
-.lang-badge.tw,
-.lang-badge.html,
+.lang-badge.tw {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.lang-badge.html {
+  background: rgba(227, 79, 38, 0.15);
+  color: #e34f26;
+  border: 1px solid rgba(227, 79, 38, 0.3);
+}
+
+.lang-badge.go {
+  background: rgba(0, 173, 216, 0.14);
+  color: #00add8;
+  border: 1px solid rgba(0, 173, 216, 0.28);
+}
+
+.lang-badge.rs {
+  background: rgba(247, 76, 0, 0.14);
+  color: #f74c00;
+  border: 1px solid rgba(247, 76, 0, 0.28);
+}
+
 .lang-badge.sql {
-  width: auto;
-  min-width: 28px;
-  padding: 0 6px;
+  background: rgba(168, 85, 247, 0.15);
+  color: #a855f7;
+  border: 1px solid rgba(168, 85, 247, 0.3);
 }
 
 .reading-progress-fill.py {
@@ -3368,6 +3374,29 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
+  }
+
+  .nav-dropdown-popover.wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(185px, 1fr));
+    gap: var(--space-8);
+    padding: var(--space-8);
+    min-width: 400px;
+  }
+
+  .nav-dropdown-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .nav-dropdown-heading {
+    padding: 6px 10px 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
   }
 
   .desktop-nav .nav-dropdown-item,

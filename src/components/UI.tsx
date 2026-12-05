@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { difficultyLabels, uiCopy, type Locale } from "@/lib/i18n";
 import { buildHighlightedSegments, normalizeSearchText } from "@/lib/searchNormalize";
 import Icon from "./Icon";
+import TechIcon from "./TechIcon";
 import {
   languageCodeToSlug,
   type DifficultyLevel,
@@ -36,7 +37,11 @@ export function DifficultyBadge({ level, locale = "en" }: { level: DifficultyLev
 }
 
 export function LanguageBadge({ language }: { language: Language }) {
-  return <span className={`lang-badge ${language}`}>{language.toUpperCase()}</span>;
+  return (
+    <span className={`lang-badge ${language}`} aria-label={language.toUpperCase()} title={language.toUpperCase()}>
+      <TechIcon language={language} size={16} />
+    </span>
+  );
 }
 
 export function StatusBadge({ status }: { status: "draft" | "published" }) {

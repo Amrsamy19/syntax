@@ -55,6 +55,11 @@ jobs:
       - name: Install Playwright OS dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
+      - name: Seed CI Postgres schema & content
+        env:
+          PAYLOAD_ADMIN_EMAIL: ci-admin@syntax.dev
+          PAYLOAD_ADMIN_PASSWORD: ci-admin-password-123
+        run: pnpm seed
       - name: Run Playwright E2E tests
         run: npx playwright test
       - name: Run Lighthouse CI

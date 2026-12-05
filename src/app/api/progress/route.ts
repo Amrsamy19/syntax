@@ -7,10 +7,34 @@ type PoolLike = {
   query: (sql: string, params: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>;
 };
 
+let ensureTablePromise: Promise<void> | null = null;
+
 async function getPool(): Promise<PoolLike | null> {
-  if (!process.env.DATABASE_URI) return null;
+  if (!process.env.DATABASE_URI && !process.env.DATABASE_URL) return null;
   const payload = await getPayload({ config });
-  return ((payload.db as { pool?: PoolLike }).pool) ?? null;
+  const pool = ((payload.db as { pool?: PoolLike }).pool) ?? null;
+  if (!pool) return null;
+  if (!ensureTablePromise) {
+    ensureTablePromise = pool
+      .query(
+        `CREATE TABLE IF NOT EXISTS "learner_progress" (
+          "sync_id" TEXT PRIMARY KEY,
+          "learned_topics" JSONB NOT NULL DEFAULT '[]'::jsonb,
+          "bookmarked_topics" JSONB NOT NULL DEFAULT '[]'::jsonb,
+          "streak_count" INTEGER NOT NULL DEFAULT 0,
+          "streak_last_date" TEXT,
+          "updated_at" TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )`,
+        []
+      )
+      .then(() => undefined)
+      .catch((err) => {
+        ensureTablePromise = null;
+        throw err;
+      });
+  }
+  await ensureTablePromise;
+  return pool;
 }
 
 export async function GET(request: Request) {

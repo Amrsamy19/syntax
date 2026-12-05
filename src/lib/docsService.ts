@@ -1,5 +1,11 @@
 import { getPayload } from "payload";
 import {
+  arabicLanguages,
+  arabicReferenceLabels,
+  arabicSections,
+  arabicTopics,
+} from "@/data/arabicTranslations";
+import {
   initialLanguages,
   initialSections,
   initialTopics,
@@ -30,6 +36,65 @@ export type HydratedDocsData = {
   source: "payload" | "seed";
 };
 
+function getSeedFallback(locale: Locale, includeDrafts: boolean): HydratedDocsData {
+  const baseTopics = (
+    includeDrafts ? initialTopics : initialTopics.filter((t) => t.status === "published")
+  ).map((t) => ({
+    ...t,
+    references: topicReferences[`${t.language}:${t.slug}`] ?? [],
+  }));
+
+  if (locale !== "ar") {
+    return {
+      languages: initialLanguages,
+      sections: initialSections,
+      topics: baseTopics,
+      source: "seed",
+    };
+  }
+
+  return {
+    languages: initialLanguages.map((lang) => {
+      const ar = arabicLanguages[lang.slug];
+      return ar
+        ? { ...lang, name: ar.name, tagline: ar.tagline, description: ar.description }
+        : lang;
+    }),
+    sections: initialSections.map((sec) => ({
+      ...sec,
+      title: arabicSections[sec.slug] ?? sec.title,
+    })),
+    topics: baseTopics.map((topic) => {
+      const key = `${topic.language}:${topic.slug}`;
+      const arTopic = arabicTopics[key];
+      const arRefs = arabicReferenceLabels[key];
+      if (!arTopic) return topic;
+      return {
+        ...topic,
+        title: arTopic.title,
+        summary: arTopic.summary,
+        readTime: `${parseInt(topic.readTime, 10) || 5} دقائق قراءة`,
+        references: topic.references?.map((r, i) => ({
+          ...r,
+          label: arRefs?.[i] ?? r.label,
+        })),
+        blocks: topic.blocks.map((b) => {
+          if (b.type === "richText" && arTopic.richTextBySection?.[b.section]) {
+            const arText = arTopic.richTextBySection[b.section];
+            return arText ? { ...b, paragraphs: arText.split(/\n\s*\n/).filter(Boolean) } : b;
+          }
+          if (b.type === "callout" && arTopic.calloutsBySection?.[b.section]) {
+            const arCallout = arTopic.calloutsBySection[b.section];
+            return arCallout ? { ...b, title: arCallout.title, body: arCallout.body } : b;
+          }
+          return b;
+        }),
+      };
+    }),
+    source: "seed",
+  };
+}
+
 /**
  * Fetches Languages, Sections, and Topics from Payload Local API for the given
  * locale. Falls back to bundled seed data if the database is not yet connected.
@@ -40,18 +105,7 @@ export async function getDocsData(
 ): Promise<HydratedDocsData> {
   const dbUrl = process.env.DATABASE_URI || process.env.DATABASE_URL;
   if (!dbUrl || dbUrl.includes("127.0.0.1:5432/syntax")) {
-    return {
-      languages: initialLanguages,
-      sections: initialSections,
-      topics: (includeDrafts
-        ? initialTopics
-        : initialTopics.filter((t) => t.status === "published")
-      ).map((t) => ({
-        ...t,
-        references: topicReferences[`${t.language}:${t.slug}`] ?? [],
-      })),
-      source: "seed",
-    };
+    return getSeedFallback(locale, includeDrafts);
   }
 
   try {
@@ -71,14 +125,7 @@ export async function getDocsData(
     ]);
 
     if (langsRes.docs.length === 0) {
-      return {
-        languages: initialLanguages,
-        sections: initialSections,
-        topics: includeDrafts
-          ? initialTopics
-          : initialTopics.filter((t) => t.status === "published"),
-        source: "seed",
-      };
+      return getSeedFallback(locale, includeDrafts);
     }
 
 const VALID_LANG_CODES = new Set<Language>([
@@ -299,18 +346,7 @@ function accentTokenFor(code: Language): string {
 
     return { languages, sections, topics, source: "payload" };
   } catch {
-    return {
-      languages: initialLanguages,
-      sections: initialSections,
-      topics: (includeDrafts
-        ? initialTopics
-        : initialTopics.filter((t) => t.status === "published")
-      ).map((t) => ({
-        ...t,
-        references: topicReferences[`${t.language}:${t.slug}`] ?? [],
-      })),
-      source: "seed",
-    };
+    return getSeedFallback(locale, includeDrafts);
   }
 }
 
