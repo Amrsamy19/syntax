@@ -60,23 +60,15 @@ export default async function LanguagePage({
         </section>
 
         <section className="content-section overview-content">
-          <div
-            style={{
-              maxWidth: 620,
-              padding: "var(--space-32)",
-              border: "1px solid var(--border)",
-              borderRadius: "var(--radius-xl)",
-              background: "var(--surface)",
-            }}
-          >
+          <div className="coming-soon-panel max-w-[620px]">
             <span className="kicker">{copy.inProgress}</span>
-            <h2 className="type-h2" style={{ marginTop: "var(--space-8)" }}>
+            <h2 className="type-h2 mt-2">
               {copy.comingSoonHeadingPrefix} {langRecord.name}
             </h2>
-            <p className="type-body" style={{ marginTop: "var(--space-12)", color: "var(--text-muted)" }}>
+            <p className="type-body coming-soon-body">
               {copy.comingSoonBodyPrefix} {langRecord.name} {copy.comingSoonBodySuffix}
             </p>
-            <div style={{ marginTop: "var(--space-24)", display: "flex", flexWrap: "wrap", gap: "var(--space-12)" }}>
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link href={`/${typedLocale}/javascript`} className="btn-primary">
                 <span>{copy.exploreJs}</span>
                 <Icon name="arrow-right" size={16} />
@@ -136,18 +128,15 @@ export default async function LanguagePage({
           <p>{copy.exploreSub}</p>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-48)" }}>
+        <div className="flex flex-col gap-12">
           {langSections.map((sec) => {
             const tierTopics = langTopics.filter((t) => t.sectionSlug === sec.slug);
             if (tierTopics.length === 0) return null;
             return (
               <div key={sec.slug}>
-                <h3
-                  className="type-h2"
-                  style={{ marginBottom: "var(--space-16)", display: "flex", alignItems: "center", gap: "var(--space-12)" }}
-                >
+                <h3 className="type-h2 mb-4 flex items-center gap-3">
                   <span>{sec.title}</span>
-                  <span style={{ fontSize: "14px", fontWeight: 500, color: "var(--text-muted)" }}>
+                  <span className="text-sm font-medium text-text-muted">
                     ({tierTopics.length})
                   </span>
                 </h3>
@@ -156,8 +145,7 @@ export default async function LanguagePage({
                     <Link
                       key={topic.slug}
                       href={`/${typedLocale}/${languageCodeToSlug[topic.language]}/${topic.sectionSlug}/${topic.slug}`}
-                      className="topic-card"
-                      style={{ textDecoration: "none", color: "inherit" }}
+                      className="topic-card no-underline text-inherit"
                     >
                       <span className={`topic-line ${topic.language}`} />
                       <div className="topic-card-top">

@@ -351,8 +351,7 @@ export function Toast({
         {onDismiss && (
           <button
             type="button"
-            className="icon-button"
-            style={{ minWidth: 32, minHeight: 32, marginLeft: "auto" }}
+            className="icon-button ms-auto min-w-8 min-h-8"
             onClick={onDismiss}
             aria-label="Dismiss notification"
           >

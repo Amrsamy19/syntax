@@ -156,10 +156,9 @@ export default function DocsShell({
 
           <button
             type="button"
-            className="icon-button header-locale-mobile"
+            className="icon-button header-locale-mobile tablet-locale-toggle"
             onClick={() => switchLocale(locale === "en" ? "ar" : "en")}
             aria-label={`Switch language to ${locale === "en" ? "Arabic" : "English"}`}
-            style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: "12px", fontWeight: 700 }}
           >
             {locale === "en" ? "AR" : "EN"}
           </button>
@@ -205,13 +204,7 @@ export default function DocsShell({
 
             <button
               type="button"
-              className="btn-secondary"
-              style={{
-                width: "100%",
-                justifyContent: "flex-start",
-                marginBottom: "var(--space-16)",
-                color: "var(--text-muted)",
-              }}
+              className="btn-secondary drawer-search-trigger"
               onClick={() => {
                 setMobileOpen(false);
                 setSearchOpen(true);
@@ -221,12 +214,11 @@ export default function DocsShell({
               <span>{copy.searchPlaceholderHeader}</span>
             </button>
 
-            <nav style={{ display: "flex", flexDirection: "column", gap: "var(--space-8)" }}>
+            <nav className="drawer-nav-list">
               <button
                 type="button"
-                className={`btn-secondary ${pathname === `/${locale}` || pathname === "/" ? "nav-item-active" : ""}`}
+                className={`btn-secondary drawer-nav-btn ${pathname === `/${locale}` || pathname === "/" ? "nav-item-active" : ""}`}
                 aria-current={pathname === `/${locale}` || pathname === "/" ? "page" : undefined}
-                style={{ justifyContent: "flex-start" }}
                 onClick={() => navigate(`/${locale}`)}
               >
                 <Icon name="book" size={18} />
@@ -241,9 +233,8 @@ export default function DocsShell({
                     <button
                       key={lang.slug}
                       type="button"
-                      className={`btn-secondary ${isActive ? "nav-item-active" : ""}`}
+                      className={`btn-secondary drawer-nav-btn ${isActive ? "nav-item-active" : ""}`}
                       aria-current={isActive ? "page" : undefined}
-                      style={{ justifyContent: "flex-start" }}
                       onClick={() => navigate(`/${locale}/${lang.slug}`)}
                     >
                       <LanguageBadge language={lang.shortCode} />
@@ -254,9 +245,8 @@ export default function DocsShell({
 
               <button
                 type="button"
-                className={`btn-secondary ${pathname === `/${locale}/playground` ? "nav-item-active" : ""}`}
+                className={`btn-secondary drawer-nav-btn ${pathname === `/${locale}/playground` ? "nav-item-active" : ""}`}
                 aria-current={pathname === `/${locale}/playground` ? "page" : undefined}
-                style={{ justifyContent: "flex-start" }}
                 onClick={() => navigate(`/${locale}/playground`)}
               >
                 <Icon name="edit" size={18} />
@@ -264,9 +254,8 @@ export default function DocsShell({
               </button>
               <button
                 type="button"
-                className={`btn-secondary ${pathname === `/${locale}/cheatsheets` ? "nav-item-active" : ""}`}
+                className={`btn-secondary drawer-nav-btn ${pathname === `/${locale}/cheatsheets` ? "nav-item-active" : ""}`}
                 aria-current={pathname === `/${locale}/cheatsheets` ? "page" : undefined}
-                style={{ justifyContent: "flex-start" }}
                 onClick={() => navigate(`/${locale}/cheatsheets`)}
               >
                 <Icon name="bookmark" size={18} />
@@ -274,32 +263,21 @@ export default function DocsShell({
               </button>
             </nav>
 
-            <div
-              style={{
-                marginTop: "var(--space-24)",
-                paddingTop: "var(--space-16)",
-                borderTop: "1px solid var(--border)",
-                display: "flex",
-                flexDirection: "column",
-                gap: "var(--space-8)",
-              }}
-            >
-              <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--text-muted)" }}>
+            <div className="drawer-locale-footer">
+              <span className="drawer-locale-label">
                 {copy.playgroundLanguageLabel}
               </span>
-              <div className="language-switch" style={{ width: "100%" }} role="group" aria-label="Interface locale">
+              <div className="language-switch w-full" role="group" aria-label="Interface locale">
                 <button
                   type="button"
-                  style={{ flex: 1 }}
-                  className={locale === "en" ? "active ts" : ""}
+                  className={`flex-1 ${locale === "en" ? "active ts" : ""}`}
                   onClick={() => switchLocale("en")}
                 >
                   English (EN)
                 </button>
                 <button
                   type="button"
-                  style={{ flex: 1 }}
-                  className={locale === "ar" ? "active ts" : ""}
+                  className={`flex-1 ${locale === "ar" ? "active ts" : ""}`}
                   onClick={() => switchLocale("ar")}
                 >
                   العربية (AR)

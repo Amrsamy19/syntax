@@ -156,17 +156,9 @@ export function LanguageProgress({
     language === "ts" ? "var(--ts)" : language === "py" ? "var(--py)" : "var(--js)";
 
   return (
-    <div
-      style={{
-        marginTop: "var(--space-16)",
-        display: "flex",
-        alignItems: "center",
-        flexWrap: "wrap",
-        gap: "var(--space-12)",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-12)", minWidth: 220, flex: "1 1 220px", maxWidth: 320 }}>
-        <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true" style={{ flexShrink: 0 }}>
+    <div className="progress-row">
+      <div className="progress-track-wrap">
+        <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true" className="shrink-0">
           <circle
             cx="18"
             cy="18"
@@ -186,7 +178,7 @@ export function LanguageProgress({
             strokeDasharray={circumference}
             strokeDashoffset={dashOffset}
             transform="rotate(-90 18 18)"
-            style={{ transition: "stroke-dashoffset 280ms ease" }}
+            className="transition-[stroke-dashoffset] duration-300 ease-out"
           />
           <text
             x="18"
@@ -199,46 +191,21 @@ export function LanguageProgress({
             {pct}%
           </text>
         </svg>
-        <div
-          style={{
-            flex: 1,
-            height: 8,
-            borderRadius: "var(--radius-full)",
-            background: "var(--surface-2)",
-            border: "1px solid var(--border)",
-            overflow: "hidden",
-          }}
-          aria-hidden="true"
-        >
+        <div className="progress-track" aria-hidden="true">
           <div
+            className="h-full transition-[width] duration-200 ease-out"
             style={{
               width: `${pct}%`,
-              height: "100%",
               background: accentColor,
-              transition: "width 240ms ease",
             }}
           />
         </div>
-        <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--text-muted)", whiteSpace: "nowrap" }}>
+        <span className="progress-label">
           {learnedCount} / {total} {copy.learnedProgressSuffix}
         </span>
       </div>
       {streak > 0 && (
-        <span
-          className="animate-fade-up"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "6px",
-            padding: "4px 10px",
-            borderRadius: "var(--radius-full)",
-            border: "1px solid var(--border-strong)",
-            background: "var(--surface-2)",
-            fontSize: "12px",
-            fontWeight: 600,
-            color: "var(--text)",
-          }}
-        >
+        <span className="streak-badge animate-fade-up">
           <span aria-hidden="true">🔥</span>
           <span>
             {streak} {copy.dayStreak}
@@ -355,7 +322,7 @@ export function InteractiveCode({
             const lines = (colLang === "js" ? jsText : tsText).split("\n");
             const otherLines = (colLang === "js" ? tsText : jsText).split("\n");
             return (
-              <div key={colLang} className={`code-shell ${colLang}`} style={{ margin: 0 }}>
+              <div key={colLang} className={`code-shell ${colLang} m-0`}>
                 <div className="code-toolbar">
                   <span className="filename">
                     {filename}.{colLang}
@@ -405,7 +372,7 @@ export function InteractiveCode({
             ariaLabel={`Interactive ${activeLang.toUpperCase()} playbox`}
             minHeight={Math.max(150, draftCode.split("\n").length * 26 + 32)}
           />
-          <div style={{ padding: "0 var(--space-16) var(--space-8)", fontSize: "12px", color: "var(--text-muted)" }}>
+          <div className="px-4 pb-2 text-xs text-text-muted">
             {copy.playboxHint}
           </div>
         </div>
@@ -443,12 +410,11 @@ export function InteractiveCode({
         />
       )}
 
-      <div style={{ marginTop: compare && canCompare ? "var(--space-12)" : "-16px", marginBottom: "var(--space-24)", display: "flex", flexDirection: "column", gap: "var(--space-8)" }}>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-8)" }}>
+      <div className={`interactive-code-actions ${compare && canCompare ? "is-compare" : ""}`}>
+        <div className="interactive-code-btns">
           <button
             type="button"
-            className="btn-primary"
-            style={{ minHeight: 38, fontSize: "12px" }}
+            className="btn-primary btn-compact"
             onClick={runInSandbox}
             disabled={running}
           >
@@ -456,8 +422,7 @@ export function InteractiveCode({
           </button>
           <button
             type="button"
-            className="btn-secondary"
-            style={{ minHeight: 38, fontSize: "12px" }}
+            className="btn-secondary btn-compact"
             onClick={() => {
               setCompare(false);
               setEditing((v) => !v);
@@ -469,8 +434,7 @@ export function InteractiveCode({
           {canCompare && (
             <button
               type="button"
-              className="btn-secondary"
-              style={{ minHeight: 38, fontSize: "12px" }}
+              className="btn-secondary btn-compact"
               onClick={() => {
                 setEditing(false);
                 setCompare((v) => !v);
@@ -481,8 +445,7 @@ export function InteractiveCode({
           )}
           <button
             type="button"
-            className="btn-secondary"
-            style={{ minHeight: 38, fontSize: "12px" }}
+            className="btn-secondary btn-compact"
             onClick={() =>
               exportCodeSnap({
                 code: codeToRun,
@@ -496,8 +459,7 @@ export function InteractiveCode({
           {editing && draftCode !== activePlain && (
             <button
               type="button"
-              className="btn-secondary"
-              style={{ minHeight: 38, fontSize: "12px" }}
+              className="btn-secondary btn-compact"
               onClick={() => {
                 setDraftCode(activePlain);
                 setRunLogs(null);
@@ -511,16 +473,14 @@ export function InteractiveCode({
             <>
               <button
                 type="button"
-                className="btn-secondary"
-                style={{ minHeight: 38, fontSize: "12px" }}
+                className="btn-secondary btn-compact"
                 onClick={() => setPredictOpen((v) => !v)}
               >
                 {copy.predictOutput}
               </button>
               <button
                 type="button"
-                className="btn-secondary"
-                style={{ minHeight: 38, fontSize: "12px" }}
+                className="btn-secondary btn-compact"
                 onClick={() => setShowOutput((v) => !v)}
               >
                 {showOutput ? copy.hideOutput : copy.showOutput}
@@ -531,29 +491,11 @@ export function InteractiveCode({
 
         {expectedOutput && predictOpen && (
           <div
-            className={`animate-fade-up ${predictStatus === "match" ? "animate-celebrate" : ""}`}
-            style={{
-              padding: "var(--space-12) var(--space-16)",
-              border: `1px solid ${
-                predictStatus === "match"
-                  ? "var(--success)"
-                  : predictStatus === "miss"
-                    ? "var(--js)"
-                    : "var(--border)"
-              }`,
-              borderRadius: "var(--radius-md)",
-              background:
-                predictStatus === "match"
-                  ? "var(--success-soft)"
-                  : predictStatus === "miss"
-                    ? "var(--js-soft)"
-                    : "var(--surface-2)",
-              display: "flex",
-              flexDirection: "column",
-              gap: "var(--space-8)",
-            }}
+            className={`predict-panel animate-fade-up ${
+              predictStatus === "match" ? "match animate-celebrate" : predictStatus === "miss" ? "miss" : ""
+            }`}
           >
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-8)" }}>
+            <div className="interactive-code-btns">
               <input
                 type="text"
                 value={prediction}
@@ -566,22 +508,11 @@ export function InteractiveCode({
                 }}
                 placeholder={copy.predictPlaceholder}
                 aria-label={copy.predictOutput}
-                style={{
-                  flex: "1 1 180px",
-                  minHeight: 36,
-                  padding: "6px 10px",
-                  borderRadius: "var(--radius-sm)",
-                  border: "1px solid var(--border-strong)",
-                  background: "var(--surface)",
-                  color: "var(--text)",
-                  fontFamily: "JetBrains Mono, monospace",
-                  fontSize: "13px",
-                }}
+                className="predict-input"
               />
               <button
                 type="button"
-                className="btn-secondary"
-                style={{ minHeight: 36, fontSize: "12px" }}
+                className="btn-secondary action-btn-compact"
                 onClick={checkUserPrediction}
               >
                 {copy.checkPrediction}
@@ -589,11 +520,9 @@ export function InteractiveCode({
             </div>
             {predictStatus !== "idle" && (
               <div
-                style={{
-                  fontSize: "13px",
-                  fontWeight: 600,
-                  color: predictStatus === "match" ? "var(--success)" : "var(--js-dark)",
-                }}
+                className={`text-[13px] font-semibold ${
+                  predictStatus === "match" ? "text-success" : "text-js-dark"
+                }`}
               >
                 {predictStatus === "match" ? copy.predictionMatch : copy.predictionMiss}
               </div>
@@ -602,41 +531,21 @@ export function InteractiveCode({
         )}
 
         {(runLogs !== null || runError) && (
-          <div
-            className="animate-fade-up"
-            style={{
-              padding: "var(--space-12) var(--space-16)",
-              border: `1px solid ${runError ? "var(--js)" : "var(--border)"}`,
-              borderRadius: "var(--radius-md)",
-              background: runError ? "var(--js-soft)" : "var(--surface-2)",
-              fontFamily: "JetBrains Mono, monospace",
-              fontSize: "13px",
-            }}
-          >
-            <div style={{ color: "var(--text-muted)", marginBottom: 4 }}>{copy.playgroundOutput}</div>
+          <div className={`console-inline-box animate-fade-up ${runError ? "error" : ""}`}>
+            <div className="text-text-muted mb-1">{copy.playgroundOutput}</div>
             {runError ? (
-              <strong style={{ color: "var(--js-dark)" }}>{runError}</strong>
+              <strong className="text-js-dark">{runError}</strong>
             ) : runLogs && runLogs.length > 0 ? (
               runLogs.map((line, i) => <div key={i}>{line}</div>)
             ) : (
-              <span style={{ color: "var(--text-muted)" }}>(no console output)</span>
+              <span className="text-text-muted">(no console output)</span>
             )}
           </div>
         )}
 
         {expectedOutput && showOutput && (
-          <div
-            className="animate-fade-up"
-            style={{
-              padding: "var(--space-12) var(--space-16)",
-              border: "1px solid var(--border)",
-              borderRadius: "var(--radius-md)",
-              background: "var(--surface-2)",
-              fontFamily: "JetBrains Mono, monospace",
-              fontSize: "13px",
-            }}
-          >
-            <span style={{ color: "var(--text-muted)", marginInlineEnd: 8 }}>{copy.outputLabel}</span>
+          <div className="console-inline-box animate-fade-up">
+            <span className="text-text-muted me-2">{copy.outputLabel}</span>
             <strong>{expectedOutput}</strong>
           </div>
         )}
@@ -662,44 +571,20 @@ export function CheckpointQuiz({
   const copy = uiCopy[locale];
 
   return (
-    <div
-      style={{
-        margin: "var(--space-24) 0",
-        padding: "var(--space-24)",
-        border: "1px solid var(--border-strong)",
-        borderRadius: "var(--radius-lg)",
-        background: "var(--surface)",
-      }}
-    >
+    <div className="quiz-card">
       <span className="kicker">{copy.checkUnderstanding}</span>
-      <h3 className="type-h3" style={{ marginTop: "var(--space-8)", marginBottom: "var(--space-16)" }}>
-        {question}
-      </h3>
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-8)" }}>
+      <h3 className="type-h3 mt-2 mb-4">{question}</h3>
+      <div className="quiz-options">
         {options.map((opt, idx) => {
           const isPicked = picked === idx;
           const isCorrect = idx === correctIndex;
+          const statusClass =
+            picked !== null && isCorrect ? "correct" : isPicked && !isCorrect ? "wrong" : "";
           return (
             <button
               key={idx}
               type="button"
-              className={`btn-secondary ${isPicked && isCorrect ? "animate-celebrate" : ""}`}
-              style={{
-                justifyContent: "flex-start",
-                textAlign: "start",
-                borderColor:
-                  picked !== null && isCorrect
-                    ? "var(--success)"
-                    : isPicked && !isCorrect
-                      ? "var(--js)"
-                      : undefined,
-                background:
-                  picked !== null && isCorrect
-                    ? "var(--success-soft)"
-                    : isPicked && !isCorrect
-                      ? "var(--js-soft)"
-                      : undefined,
-              }}
+              className={`btn-secondary quiz-option-btn ${statusClass} ${isPicked && isCorrect ? "animate-celebrate" : ""}`}
               onClick={() => setPicked(idx)}
             >
               {opt}
@@ -708,8 +593,8 @@ export function CheckpointQuiz({
         })}
       </div>
       {picked !== null && (
-        <p className="animate-fade-up" style={{ marginTop: "var(--space-12)", fontSize: "14px", color: "var(--text-muted)" }}>
-          <strong style={{ color: picked === correctIndex ? "var(--success)" : "var(--js-dark)" }}>
+        <p className="quiz-feedback animate-fade-up">
+          <strong className={picked === correctIndex ? "text-success" : "text-js-dark"}>
             {picked === correctIndex ? copy.correctAnswer : copy.incorrectAnswer}
           </strong>
           {explanation}
@@ -763,18 +648,14 @@ export function CodingChallenge({
 
   return (
     <div className="coding-challenge">
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--space-8)", flexWrap: "wrap" }}>
+      <div className="flex items-center justify-between gap-2 flex-wrap">
         <span className="kicker">{copy.challengeKicker}</span>
         <span className={`lang-badge ${language}`}>{language.toUpperCase()}</span>
       </div>
-      <h3 className="type-h3" style={{ marginTop: "var(--space-8)" }}>
-        {title}
-      </h3>
-      <p style={{ marginTop: "var(--space-8)", marginBottom: "var(--space-16)", fontSize: "14px", color: "var(--text-muted)" }}>
-        {prompt}
-      </p>
+      <h3 className="type-h3 mt-2">{title}</h3>
+      <p className="mt-2 mb-4 text-sm text-text-muted">{prompt}</p>
 
-      <div className={`code-shell ${language}`} style={{ marginBottom: "var(--space-12)" }}>
+      <div className={`code-shell ${language} mb-3`}>
         <CodeEditor
           value={code}
           onChange={setCode}
@@ -784,11 +665,10 @@ export function CodingChallenge({
         />
       </div>
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-8)", alignItems: "center" }}>
+      <div className="inline-actions-wrap">
         <button
           type="button"
-          className="btn-primary"
-          style={{ minHeight: 38, fontSize: "12px" }}
+          className="btn-primary btn-compact"
           onClick={handleRunTests}
           disabled={running}
         >
@@ -797,8 +677,7 @@ export function CodingChallenge({
         {code !== starterCode && (
           <button
             type="button"
-            className="btn-secondary"
-            style={{ minHeight: 38, fontSize: "12px" }}
+            className="btn-secondary btn-compact"
             onClick={() => {
               setCode(starterCode);
               setResult(null);
@@ -809,8 +688,7 @@ export function CodingChallenge({
         )}
         <button
           type="button"
-          className="btn-secondary"
-          style={{ minHeight: 38, fontSize: "12px" }}
+          className="btn-secondary btn-compact"
           onClick={() => setShowSolution((v) => !v)}
         >
           {showSolution ? copy.hideSolution : copy.showSolution}
@@ -826,10 +704,10 @@ export function CodingChallenge({
       {result && (
         <div className={`challenge-results animate-fade-up ${allPassed ? "animate-celebrate" : ""}`}>
           {result.error ? (
-            <div style={{ color: "var(--js-dark)", fontWeight: 600 }}>{result.error}</div>
+            <div className="text-js-dark font-semibold">{result.error}</div>
           ) : (
             <>
-              <div style={{ fontWeight: 700, marginBottom: 8, color: allPassed ? "var(--success)" : "var(--text)" }}>
+              <div className={`font-bold mb-2 ${allPassed ? "text-success" : "text-text"}`}>
                 {allPassed ? copy.testsPassed : copy.testsFailed}
               </div>
               <ul className="challenge-test-list">
@@ -925,7 +803,7 @@ export function MarkAsLearnedButton({
   };
 
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--space-12)" }}>
+    <div className="flex flex-wrap items-center gap-3">
       <button
         type="button"
         className={`${learned ? "btn-primary" : "btn-secondary"} ${justCelebrated ? "animate-celebrate" : ""}`}
@@ -938,8 +816,7 @@ export function MarkAsLearnedButton({
       {learned && nextTopicHref && nextTopicTitle && (
         <Link
           href={nextTopicHref}
-          className="btn-secondary animate-fade-up"
-          style={{ textDecoration: "none", fontSize: "13px" }}
+          className="btn-secondary animate-fade-up no-underline text-[13px]"
         >
           <span>
             {copy.nextUp}: {nextTopicTitle} →
@@ -1083,8 +960,7 @@ export function TopicInteractiveChrome({
                     <button
                       key={item.slug}
                       type="button"
-                      className={item.slug === topic.slug ? `active ${topic.language}` : ""}
-                      style={{ justifyContent: "space-between" }}
+                      className={`justify-between ${item.slug === topic.slug ? `active ${topic.language}` : ""}`}
                       onClick={() => {
                         closeDrawer();
                         router.push(
@@ -1094,7 +970,7 @@ export function TopicInteractiveChrome({
                     >
                       <span>{item.title}</span>
                       {isLearned && (
-                        <span style={{ color: "var(--success)", display: "inline-flex" }} aria-label="Learned">
+                        <span className="text-success inline-flex" aria-label="Learned">
                           <Icon name="check" size={16} />
                         </span>
                       )}

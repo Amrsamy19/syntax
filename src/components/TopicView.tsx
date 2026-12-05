@@ -227,7 +227,7 @@ export default function TopicView({
                         <Link
                           key={`${rel.language}-${rel.slug}`}
                           href={`/${locale}/${languageCodeToSlug[rel.language]}/${rel.sectionSlug}/${rel.slug}`}
-                          style={{ display: "contents" }}
+                          className="contents"
                         >
                           <button type="button">
                             <span>{rel.title}</span>
@@ -238,24 +238,16 @@ export default function TopicView({
                     </div>
 
                     {topic.references && topic.references.length > 0 && (
-                      <div style={{ marginTop: "var(--space-24)" }}>
+                      <div className="topic-refs-section">
                         <span className="kicker">{copy.officialReferences}</span>
-                        <div
-                          style={{
-                            marginTop: "var(--space-12)",
-                            display: "flex",
-                            flexWrap: "wrap",
-                            gap: "var(--space-12)",
-                          }}
-                        >
+                        <div className="topic-refs-list">
                           {topic.references.map((ref) => (
                             <a
                               key={ref.url}
                               href={ref.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="btn-secondary"
-                              style={{ textDecoration: "none" }}
+                              className="btn-secondary no-underline"
                             >
                               <span>{ref.label}</span>
                               <Icon name="external-link" size={16} />
@@ -280,7 +272,7 @@ export default function TopicView({
             />
           )}
 
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--space-12)", marginTop: "var(--space-24)" }}>
+          <div className="topic-actions-row">
             <MarkAsLearnedButton
               topicKey={`${topic.language}:${topic.slug}`}
               locale={locale}
@@ -299,7 +291,7 @@ export default function TopicView({
               {previousTopic ? (
                 <Link
                   href={`/${locale}/${languageCodeToSlug[previousTopic.language]}/${previousTopic.sectionSlug}/${previousTopic.slug}`}
-                  style={{ display: "contents" }}
+                  className="contents"
                 >
                   <button type="button">
                     <small>{copy.previous}</small>
@@ -315,7 +307,7 @@ export default function TopicView({
               {nextTopic && (
                 <Link
                   href={`/${locale}/${languageCodeToSlug[nextTopic.language]}/${nextTopic.sectionSlug}/${nextTopic.slug}`}
-                  style={{ display: "contents" }}
+                  className="contents"
                 >
                   <button type="button" className="next">
                     <small>{copy.next}</small>

@@ -62,8 +62,7 @@ export default async function LocaleLandingPage({
               <Link
                 key={lang.slug}
                 href={`/${typedLocale}/${lang.slug}`}
-                className={`language-card ${lang.shortCode} ${isSoon ? "coming-soon" : ""}`}
-                style={{ textDecoration: "none", color: "inherit" }}
+                className={`language-card ${lang.shortCode} ${isSoon ? "coming-soon" : ""} no-underline text-inherit`}
               >
                 <div className="language-top">
                   <span className="language-icon">{lang.shortCode.toUpperCase()}</span>
@@ -109,8 +108,7 @@ export default async function LocaleLandingPage({
             <Link
               key={`${topic.language}-${topic.slug}`}
               href={`/${typedLocale}/${languageCodeToSlug[topic.language]}/${topic.sectionSlug}/${topic.slug}`}
-              className="topic-card"
-              style={{ textDecoration: "none", color: "inherit" }}
+              className="topic-card no-underline text-inherit"
             >
               <span className={`topic-line ${topic.language}`} />
               <div className="topic-card-top">
