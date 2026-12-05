@@ -8,15 +8,15 @@
 
 ---
 
-## Screenshots
+## Screenshots & Demos
 
-| Interactive Home Mini-Sandbox | Arabic RTL Topic & Visual Diagram |
+| Live Home Mini-Sandbox (GIF) | Event Loop Visual Diagram (GIF) |
 | :---: | :---: |
-| ![Interactive Home Mini-Sandbox](docs/screenshots/home-sandbox.png) | ![Arabic RTL Topic View](docs/screenshots/arabic-rtl-topic.png) |
+| ![Home Mini-Sandbox Demo](docs/screenshots/home-sandbox-demo.gif) | ![Event Loop Visual Diagram Demo](docs/screenshots/diagram-demo.gif) |
 
-| Quick Cheat Sheets & CodeSnap PNG Export |
-| :---: |
-| ![Quick Cheat Sheets & CodeSnap](docs/screenshots/cheatsheets-codesnap.png) |
+| Arabic RTL Topic & Visual Diagram | Quick Cheat Sheets & CodeSnap PNG Export |
+| :---: | :---: |
+| ![Arabic RTL Topic View](docs/screenshots/arabic-rtl-topic.png) | ![Quick Cheat Sheets & CodeSnap](docs/screenshots/cheatsheets-codesnap.png) |
 
 ---
 
