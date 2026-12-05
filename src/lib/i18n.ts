@@ -161,6 +161,12 @@ export const uiCopy: Record<
     openInPlayground: string;
     printCheatSheet: string;
     searchCheatSheets: string;
+    tryPlayground: string;
+    homeTryKicker: string;
+    homeTryTitle: string;
+    homeTrySubtitle: string;
+    homeFeaturesKicker: string;
+    homeFeaturesTitle: string;
   }
 > = {
   en: {
@@ -290,6 +296,12 @@ export const uiCopy: Record<
     openInPlayground: "Playground",
     printCheatSheet: "Print",
     searchCheatSheets: "Filter cheat sheets...",
+    tryPlayground: "Open Playground",
+    homeTryKicker: "Try it live",
+    homeTryTitle: "Learn by running real code",
+    homeTrySubtitle: "Pick a quick snippet, run it in your browser, and see what happens immediately.",
+    homeFeaturesKicker: "Built for flow",
+    homeFeaturesTitle: "A calmer, more playful way to learn",
   },
   ar: {
     skipToContent: "تخطي إلى المحتوى",
@@ -418,5 +430,11 @@ export const uiCopy: Record<
     openInPlayground: "ساحة التجربة",
     printCheatSheet: "طباعة",
     searchCheatSheets: "تصفية الملخصات...",
+    tryPlayground: "افتح ساحة التجربة",
+    homeTryKicker: "جرّب مباشرة",
+    homeTryTitle: "تعلّم بتشغيل كود حقيقي",
+    homeTrySubtitle: "اختر مثالاً سريعاً وشغّله في المتصفح وشاهد النتيجة فوراً.",
+    homeFeaturesKicker: "مصمم للفهم",
+    homeFeaturesTitle: "طريقة أهدأ وأكثر متعة للتعلّم",
   },
 };

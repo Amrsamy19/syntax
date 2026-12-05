@@ -3311,4 +3311,78 @@
   .coming-soon-body {
     @apply mt-2 mb-6 text-text-muted max-w-[540px];
   }
+
+  /* Navbar Languages Dropdown */
+  .nav-dropdown-wrap {
+    @apply relative inline-flex items-center;
+  }
+
+  .nav-dropdown-trigger {
+    @apply inline-flex items-center gap-1.5;
+  }
+
+  .nav-dropdown-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline-start: 0;
+    min-width: 210px;
+    padding: var(--space-4);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-popover);
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .desktop-nav .nav-dropdown-item,
+  .nav-dropdown-item {
+    @apply flex items-center gap-2.5 w-full min-h-[38px] px-2.5 py-1.5 rounded-[var(--radius-sm)] text-sm font-medium text-text text-start bg-transparent transition-colors;
+  }
+
+  .nav-dropdown-item:hover,
+  .nav-dropdown-item.active {
+    @apply bg-surface-2 font-semibold;
+  }
+
+  /* Home Hero CTAs & Interactive Showcase */
+  .hero-ctas {
+    @apply mt-5 flex flex-wrap justify-center gap-3;
+  }
+
+  .home-try-grid {
+    @apply grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-5 items-stretch;
+  }
+
+  .home-try-console {
+    min-height: 240px;
+  }
+
+  .home-features-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4;
+  }
+
+  .home-feature-card {
+    @apply p-6 border border-border rounded-[var(--radius-lg)] bg-surface flex flex-col gap-2.5 transition-all duration-150;
+  }
+
+  .home-feature-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .home-feature-icon {
+    @apply w-10 h-10 rounded-[var(--radius-md)] bg-surface-2 border border-border flex items-center justify-center text-text mb-1;
+  }
+
+  .home-feature-card h3 {
+    @apply text-base font-semibold text-text;
+  }
+
+  .home-feature-card p {
+    @apply text-[13px] text-text-muted leading-relaxed;
+  }
 }

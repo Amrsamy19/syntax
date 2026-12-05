@@ -33,9 +33,11 @@ export default function DocsShell({
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const navDrawerRef = useRef<HTMLElement>(null);
+  const langMenuRef = useRef<HTMLDivElement>(null);
 
   const closeMobileNav = useCallback(() => setMobileOpen(false), []);
   useFocusTrap(navDrawerRef, mobileOpen, closeMobileNav, {
@@ -60,8 +62,27 @@ export default function DocsShell({
     return () => window.clearTimeout(timer);
   }, [toast]);
 
+  useEffect(() => {
+    if (!langMenuOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLangMenuOpen(false);
+    };
+    window.addEventListener("mousedown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("mousedown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [langMenuOpen]);
+
   const navigate = (path: string) => {
     setMobileOpen(false);
+    setLangMenuOpen(false);
     router.push(path);
   };
 
@@ -98,18 +119,46 @@ export default function DocsShell({
           >
             {copy.homeBreadcrumb}
           </button>
-          {languages
-            .filter((l) => l.status === "published")
-            .map((lang) => (
-              <button
-                key={lang.slug}
-                type="button"
-                className={pathname.startsWith(`/${locale}/${lang.slug}`) ? "active" : ""}
-                onClick={() => navigate(`/${locale}/${lang.slug}`)}
-              >
-                {lang.name}
-              </button>
-            ))}
+          <div ref={langMenuRef} className="nav-dropdown-wrap">
+            <button
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded={langMenuOpen}
+              className={`nav-dropdown-trigger ${
+                languages.some((l) => pathname.startsWith(`/${locale}/${l.slug}`)) ? "active" : ""
+              }`}
+              onClick={() => setLangMenuOpen((v) => !v)}
+            >
+              <span>{copy.languagesKicker}</span>
+              <Icon name="chevron-down" size={14} />
+            </button>
+            {langMenuOpen && (
+              <div role="menu" aria-label={copy.languagesKicker} className="nav-dropdown-popover">
+                {languages
+                  .filter((l) => l.status === "published")
+                  .map((lang) => {
+                    const active = pathname.startsWith(`/${locale}/${lang.slug}`);
+                    return (
+                      <button
+                        key={lang.slug}
+                        type="button"
+                        role="menuitem"
+                        className={`nav-dropdown-item ${active ? "active" : ""}`}
+                        onClick={() => navigate(`/${locale}/${lang.slug}`)}
+                      >
+                        <LanguageBadge language={lang.shortCode} />
+                        <span>{lang.name}</span>
+                        {active && (
+                          <span className="ms-auto inline-flex text-ts">
+                            <Icon name="check" size={14} />
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+              </div>
+            )}
+          </div>
           <button
             type="button"
             className={pathname === `/${locale}/playground` ? "active" : ""}

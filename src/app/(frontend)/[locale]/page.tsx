@@ -1,7 +1,8 @@
 import Link from "next/link";
+import HomeInteractiveShowcase from "@/components/HomeInteractiveShowcase";
 import Icon from "@/components/Icon";
 import { HeroSearchButton } from "@/components/InteractiveTopicWidgets";
-import { DifficultyBadge } from "@/components/UI";
+import { DifficultyBadge, LanguageBadge } from "@/components/UI";
 import { languageCodeToSlug, templateSections, type Topic } from "@/data/docsData";
 import { getDocsData } from "@/lib/docsService";
 import { templateSectionLabels, uiCopy, type Locale } from "@/lib/i18n";
@@ -15,12 +16,13 @@ export default async function LocaleLandingPage({
   const typedLocale = (locale === "ar" ? "ar" : "en") as Locale;
   const copy = uiCopy[typedLocale];
   const secLabels = templateSectionLabels[typedLocale];
-  const { languages, sections, topics } = await getDocsData(typedLocale, false);
+  const { sections, topics } = await getDocsData(typedLocale, false);
 
   const publishedTopics = topics.filter((t) => t.status === "published");
   const featured = [
     ...publishedTopics.filter((t) => t.language === "js").slice(0, 2),
     ...publishedTopics.filter((t) => t.language === "ts").slice(0, 2),
+    ...publishedTopics.filter((t) => t.language === "py").slice(0, 2),
   ];
 
   const getSectionTitle = (topic: Topic) =>
@@ -41,56 +43,19 @@ export default async function LocaleLandingPage({
         </h1>
         <p>{copy.heroSubtitle}</p>
         <HeroSearchButton placeholder={copy.searchPlaceholder} />
+        <div className="hero-ctas">
+          <Link href={`/${typedLocale}/playground`} className="btn-primary no-underline">
+            <Icon name="edit" size={16} />
+            <span>{copy.tryPlayground}</span>
+          </Link>
+          <Link href={`/${typedLocale}/cheatsheets`} className="btn-secondary no-underline">
+            <Icon name="bookmark" size={16} />
+            <span>{copy.cheatSheetsNav}</span>
+          </Link>
+        </div>
       </section>
 
-      <section className="content-section languages">
-        <div className="section-heading">
-          <div>
-            <span className="kicker">{copy.languagesKicker}</span>
-            <h2>{copy.chooseLanguage}</h2>
-          </div>
-          <p>{copy.languagesSub}</p>
-        </div>
-        <div className="language-grid">
-          {languages.map((lang) => {
-            const count =
-              lang.status === "coming-soon"
-                ? 0
-                : publishedTopics.filter((t) => languageCodeToSlug[t.language] === lang.slug).length;
-            const isSoon = lang.status === "coming-soon";
-            return (
-              <Link
-                key={lang.slug}
-                href={`/${typedLocale}/${lang.slug}`}
-                className={`language-card ${lang.shortCode} ${isSoon ? "coming-soon" : ""} no-underline text-inherit`}
-              >
-                <div className="language-top">
-                  <span className="language-icon">{lang.shortCode.toUpperCase()}</span>
-                  {isSoon ? (
-                    <span className="soon-label">{copy.comingSoon}</span>
-                  ) : (
-                    <span className="card-arrow">
-                      <Icon name="arrow-right" size={18} />
-                    </span>
-                  )}
-                </div>
-                <div>
-                  <h3>{lang.name}</h3>
-                  <p>{lang.description}</p>
-                </div>
-                <div className="card-meta">
-                  <span>
-                    <Icon name="book" size={16} />{" "}
-                    {isSoon
-                      ? copy.inProgress
-                      : `${count} ${count === 1 ? copy.topicSingular : copy.topicPlural}`}
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+      <HomeInteractiveShowcase locale={typedLocale} />
 
       <section className="content-section popular">
         <div className="section-heading">
@@ -112,7 +77,10 @@ export default async function LocaleLandingPage({
             >
               <span className={`topic-line ${topic.language}`} />
               <div className="topic-card-top">
-                <DifficultyBadge level={topic.difficulty} locale={typedLocale} />
+                <div className="inline-actions-wrap">
+                  <LanguageBadge language={topic.language} />
+                  <DifficultyBadge level={topic.difficulty} locale={typedLocale} />
+                </div>
                 <Icon name="arrow-right" size={16} />
               </div>
               <h3>{topic.title}</h3>
