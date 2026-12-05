@@ -4,51 +4,46 @@ import { useEffect, useRef, useState } from "react";
 import type { Language, LanguageRecord } from "@/data/docsData";
 import { uiCopy, type Locale } from "@/lib/i18n";
 import { executeInSandbox } from "@/lib/sandboxRunner";
+import {
+  buildHtmlPreviewDoc,
+  renderReactPreviewInWorker,
+  runInMemorySql,
+  type SqlTableResult,
+} from "@/lib/previewRunner";
 import { exportCodeSnap } from "@/lib/codeSnap";
 import { decodePlaygroundSnippet, encodePlaygroundSnippet } from "@/lib/snippetShare";
 import CodeEditor from "./CodeEditor";
 import Icon from "./Icon";
 import { LanguageBadge } from "./UI";
 
-const DEFAULT_SNIPPETS: Partial<Record<Language, string>> = {
+const DEFAULT_SNIPPETS: Record<Language, string> = {
   js: 'console.log("Hello World");',
   ts: 'const message: string = "Hello World";\nconsole.log(message);',
   py: 'message = "Hello World"\nprint(message)',
+  react: 'function Greeting({ name }: { name: string }) {\n  return <h1>Hello, {name}!</h1>;\n}',
+  next: 'export default async function Page() {\n  return <main>Hello from Next.js App Router</main>;\n}',
+  tw: '<div className="flex items-center gap-3 rounded-xl bg-slate-900 p-4 text-white">\n  <span>Tailwind CSS</span>\n</div>',
+  html: '<article class="card">\n  <h2>Semantic HTML & CSS</h2>\n</article>',
+  go: 'package main\nimport "fmt"\nfunc main() {\n\tfmt.Println("Hello, Go!")\n}',
+  rs: 'fn main() {\n    println!("Hello, Rust!");\n}',
+  sql: 'SELECT id, title, difficulty\nFROM topics\nWHERE status = \'published\'\nORDER BY "order" ASC;',
 };
 
-type PresetItem = {
-  id: string;
-  label: { en: string; ar: string };
-  language: Language;
-  code: string;
+const FILE_EXTENSIONS: Record<Language, string> = {
+  js: "js",
+  ts: "ts",
+  py: "py",
+  react: "tsx",
+  next: "tsx",
+  tw: "html",
+  html: "html",
+  go: "go",
+  rs: "rs",
+  sql: "sql",
 };
 
-const PLAYGROUND_PRESETS: PresetItem[] = [
-  {
-    id: "hello",
-    label: { en: "Hello World", ar: "مرحباً بالعالم" },
-    language: "ts",
-    code: DEFAULT_SNIPPETS.ts ?? "",
-  },
-  {
-    id: "array-pipeline",
-    label: { en: "Array Pipeline", ar: "معالجة المصفوفات" },
-    language: "js",
-    code: `const prices = [12, 25, 8, 40];\nconst total = prices.filter((p) => p >= 10).map((p) => p * 1.1).reduce((a, b) => a + b, 0);\nconsole.log({ count: prices.length, total: Number(total.toFixed(2)) });`,
-  },
-  {
-    id: "ts-generics",
-    label: { en: "TS Generics", ar: "الأنواع العامة TS" },
-    language: "ts",
-    code: `function firstItem<T>(items: T[]): T | undefined {\n  return items[0];\n}\nconsole.log(firstItem<string>(["alpha", "beta"]));\nconsole.log(firstItem<number>([10, 20, 30]));`,
-  },
-  {
-    id: "py-comprehension",
-    label: { en: "Python Comprehensions", ar: "بايثون: القوائم المختصرة" },
-    language: "py",
-    code: `nums = [1, 2, 3, 4, 5, 6]\nevens = [n * n for n in nums if n % 2 == 0]\nprint("Squares of evens:", evens)`,
-  },
-];
+const TRACK_ORDER: Language[] = ["js", "ts", "py", "go", "rs", "sql", "react", "next", "tw", "html"];
+const RUNNABLE_LANGUAGES = new Set<Language>(["js", "ts", "py"]);
 
 export default function PlaygroundClient({
   locale,
@@ -58,17 +53,17 @@ export default function PlaygroundClient({
   languages: LanguageRecord[];
 }) {
   const copy = uiCopy[locale];
-  const availableLanguages = languages.filter(
-    (l) =>
-      l.status === "published" &&
-      (l.shortCode === "js" || l.shortCode === "ts" || l.shortCode === "py")
-  );
+  const availableLanguages = TRACK_ORDER.map((code) =>
+    languages.find((l) => l.shortCode === code && l.status === "published")
+  ).filter((l): l is LanguageRecord => Boolean(l));
   const [language, setLanguage] = useState<Language>(
     availableLanguages[0]?.shortCode === "ts" ? "ts" : "js"
   );
   const [code, setCode] = useState(DEFAULT_SNIPPETS[language] ?? "");
   const [running, setRunning] = useState(false);
   const [logs, setLogs] = useState<string[] | null>(null);
+  const [previewHtml, setPreviewHtml] = useState<string | null>(null);
+  const [sqlTable, setSqlTable] = useState<SqlTableResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [durationMs, setDurationMs] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
@@ -109,6 +104,64 @@ export default function PlaygroundClient({
     availableLanguages.find((l) => l.shortCode === language) ?? availableLanguages[0];
 
   const handleRun = async () => {
+    setError(null);
+    setLogs(null);
+    setPreviewHtml(null);
+    setSqlTable(null);
+
+    if (language === "html" || language === "tw") {
+      const start = performance.now();
+      setPreviewHtml(buildHtmlPreviewDoc(code, language === "tw"));
+      setDurationMs(Math.round(performance.now() - start));
+      return;
+    }
+
+    if (language === "react" || language === "next") {
+      setRunning(true);
+      const res = await renderReactPreviewInWorker(code);
+      setPreviewHtml(res.html);
+      setError(res.error);
+      setDurationMs(res.durationMs);
+      setRunning(false);
+      return;
+    }
+
+    if (language === "sql") {
+      const res = runInMemorySql(code);
+      setLogs(res.logs);
+      setSqlTable(res.table);
+      setError(res.error);
+      setDurationMs(res.durationMs);
+      return;
+    }
+
+    if (language === "go" || language === "rs") {
+      setRunning(true);
+      const start = performance.now();
+      try {
+        const res = await fetch("/api/run-compiled", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code, language }),
+        });
+        const data = (await res.json()) as { logs?: string[]; error?: string | null };
+        setLogs(data.logs ?? []);
+        setError(data.error ?? (res.ok ? null : "Execution failed."));
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to run code.");
+      } finally {
+        setDurationMs(Math.round(performance.now() - start));
+        setRunning(false);
+      }
+      return;
+    }
+
+    if (!RUNNABLE_LANGUAGES.has(language)) {
+      setLogs([]);
+      setDurationMs(0);
+      return;
+    }
+
     setRunning(true);
     const result = await executeInSandbox(code, language);
     setLogs(result.logs);
@@ -123,6 +176,8 @@ export default function PlaygroundClient({
       setCode(DEFAULT_SNIPPETS[nextLang] ?? "");
     }
     setLogs(null);
+    setPreviewHtml(null);
+    setSqlTable(null);
     setError(null);
     setDurationMs(null);
   };
@@ -143,16 +198,6 @@ export default function PlaygroundClient({
     window.setTimeout(() => setShared(false), 1800);
   };
 
-  const applyPreset = (presetId: string) => {
-    const preset = PLAYGROUND_PRESETS.find((p) => p.id === presetId);
-    if (!preset) return;
-    setLanguage(preset.language);
-    setCode(preset.code);
-    setLogs(null);
-    setError(null);
-    setDurationMs(null);
-  };
-
   return (
     <main id="main-content" className="content-section page-section-top">
       <div className="page-header-row mb-6">
@@ -163,27 +208,6 @@ export default function PlaygroundClient({
         </div>
 
         <div className="playground-controls">
-          <label className="playground-preset-label">
-            <span>{copy.presetsLabel}</span>
-            <select
-              aria-label={copy.presetsLabel}
-              defaultValue=""
-              onChange={(e) => {
-                if (e.target.value) applyPreset(e.target.value);
-                e.target.value = "";
-              }}
-              className="playground-preset-select"
-            >
-              <option value="" disabled>
-                {copy.presetsLabel}...
-              </option>
-              {PLAYGROUND_PRESETS.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.label[locale]}
-                </option>
-              ))}
-            </select>
-          </label>
           <div ref={menuRef} className="playground-lang-menu-wrap">
             <span className="text-sm font-medium text-text-muted">
               {copy.playgroundLanguageLabel}
@@ -243,9 +267,9 @@ export default function PlaygroundClient({
         {/* Left: Highlighted Code Editor */}
         <div className={`code-shell playground-editor-shell ${language}`}>
           <div className="code-toolbar">
-            <span className="filename">playground.{language}</span>
+            <span className="filename">playground.{FILE_EXTENSIONS[language] ?? language}</span>
             <div className="code-actions">
-              <button type="button" className="copy-button" onClick={() => { setCode(""); setLogs(null); setError(null); setDurationMs(null); }}>
+              <button type="button" className="copy-button" onClick={() => { setCode(""); setLogs(null); setPreviewHtml(null); setSqlTable(null); setError(null); setDurationMs(null); }}>
                 <span>{copy.clearCode}</span>
               </button>
               <button
@@ -313,12 +337,58 @@ export default function PlaygroundClient({
                 </span>
               )}
             </span>
-            <span className={`lang-badge ${language}`}>{language.toUpperCase()}</span>
+            <LanguageBadge language={language} />
           </div>
 
           <div className="playground-console-body">
             {error ? (
               <div className="playground-console-error">{error}</div>
+            ) : sqlTable !== null ? (
+              <div className="w-full overflow-x-auto">
+                <table className="w-full border-collapse text-left text-xs font-mono">
+                  <thead>
+                    <tr className="border-b border-border text-text-muted">
+                      {sqlTable.columns.map((col) => (
+                        <th key={col} className="whitespace-nowrap px-3 py-2 font-semibold">
+                          {col}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sqlTable.rows.length === 0 ? (
+                      <tr>
+                        <td
+                          colSpan={Math.max(1, sqlTable.columns.length)}
+                          className="px-3 py-3 text-text-muted"
+                        >
+                          (0 rows)
+                        </td>
+                      </tr>
+                    ) : (
+                      sqlTable.rows.map((row, rIdx) => (
+                        <tr key={rIdx} className="border-b border-border/50 last:border-b-0">
+                          {row.map((cell, cIdx) => (
+                            <td key={cIdx} className="whitespace-nowrap px-3 py-1.5 text-text">
+                              {String(cell)}
+                            </td>
+                          ))}
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+                <div className="mt-2 px-3 text-xs text-text-muted">
+                  ({sqlTable.rows.length} row{sqlTable.rows.length === 1 ? "" : "s"})
+                </div>
+              </div>
+            ) : previewHtml !== null ? (
+              <iframe
+                sandbox=""
+                title="Live UI preview"
+                srcDoc={previewHtml}
+                className="w-full min-h-[280px] rounded-md border border-border bg-[#141513]"
+              />
             ) : logs === null ? (
               <span className="text-text-muted">
                 Click &ldquo;{copy.runCode}&rdquo; to see console output here.

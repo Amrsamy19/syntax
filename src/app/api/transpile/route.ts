@@ -59,9 +59,9 @@ export async function POST(request: Request) {
   if (typeof code !== "string") {
     return NextResponse.json({ error: "Field 'code' must be a string." }, { status: 400 });
   }
-  if (language !== undefined && language !== "js" && language !== "ts") {
+  if (language !== undefined && language !== "js" && language !== "ts" && language !== "tsx") {
     return NextResponse.json(
-      { error: "Field 'language' must be 'js' or 'ts'." },
+      { error: "Field 'language' must be 'js', 'ts', or 'tsx'." },
       { status: 400 }
     );
   }
@@ -79,6 +79,7 @@ export async function POST(request: Request) {
       compilerOptions: {
         target: ts.ScriptTarget.ES2022,
         module: ts.ModuleKind.None,
+        jsx: ts.JsxEmit.React,
         strict: false,
       },
       reportDiagnostics: true,
