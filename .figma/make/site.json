@@ -1,0 +1,10 @@
+{
+  "description": "Learn JavaScript and TypeScript through clear, searchable guides, practical code examples, and structured topics designed for programmers of all skill levels.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

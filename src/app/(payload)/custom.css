@@ -1,0 +1,132 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --style-radius-s: 6px;
+  --style-radius-m: 10px;
+  --style-radius-l: 14px;
+
+  /* Exact Syntax Light tokens */
+  --syntax-bg: #fafaf8;
+  --syntax-surface: #ffffff;
+  --syntax-surface-2: #f5f5f1;
+  --syntax-text: #20211e;
+  --syntax-muted: #585a54;
+  --syntax-border: #e4e4de;
+  --syntax-border-strong: #d5d6ce;
+  --syntax-js: #e8a20c;
+  --syntax-js-soft: #fff8df;
+  --syntax-ts: #3977e9;
+  --syntax-ts-soft: #edf4ff;
+  --syntax-success: #277c59;
+  --syntax-success-soft: #edf8f2;
+
+  --theme-bg: var(--syntax-bg);
+  --theme-input-bg: var(--syntax-surface);
+  --theme-text: var(--syntax-text);
+  --theme-border-color: var(--syntax-border);
+
+  --theme-elevation-0: var(--syntax-bg);
+  --theme-elevation-50: var(--syntax-surface-2);
+  --theme-elevation-100: #f0f0ea;
+  --theme-elevation-150: var(--syntax-border);
+  --theme-elevation-200: var(--syntax-border-strong);
+  --theme-elevation-250: #c6c7be;
+  --theme-elevation-400: #878980;
+  --theme-elevation-500: var(--syntax-muted);
+  --theme-elevation-600: #464843;
+  --theme-elevation-800: var(--syntax-text);
+  --theme-elevation-900: #191a18;
+  --theme-elevation-1000: #121311;
+
+  --theme-success-100: var(--syntax-success-soft);
+  --theme-success-500: var(--syntax-success);
+  --theme-warning-100: var(--syntax-js-soft);
+  --theme-warning-500: var(--syntax-js);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Exact Syntax Dark tokens */
+  --syntax-bg: #121311;
+  --syntax-surface: #191a18;
+  --syntax-surface-2: #20211e;
+  --syntax-text: #f1f1eb;
+  --syntax-muted: #b8bab1;
+  --syntax-border: #2e302b;
+  --syntax-border-strong: #3c3e38;
+  --syntax-js: #e8a20c;
+  --syntax-js-soft: #2b2414;
+  --syntax-ts: #3977e9;
+  --syntax-ts-soft: #18243a;
+  --syntax-success: #65b992;
+  --syntax-success-soft: #182820;
+
+  --theme-bg: var(--syntax-bg);
+  --theme-input-bg: var(--syntax-surface);
+  --theme-text: var(--syntax-text);
+  --theme-border-color: var(--syntax-border);
+
+  --theme-elevation-0: var(--syntax-bg);
+  --theme-elevation-50: var(--syntax-surface);
+  --theme-elevation-100: var(--syntax-surface-2);
+  --theme-elevation-150: var(--syntax-border);
+  --theme-elevation-200: var(--syntax-border-strong);
+  --theme-elevation-250: #4d4f48;
+  --theme-elevation-400: #8f9188;
+  --theme-elevation-500: var(--syntax-muted);
+  --theme-elevation-600: #d0d2c9;
+  --theme-elevation-800: var(--syntax-text);
+  --theme-elevation-900: #f7f7f2;
+  --theme-elevation-1000: #ffffff;
+
+  --theme-success-100: var(--syntax-success-soft);
+  --theme-success-500: var(--syntax-success);
+  --theme-warning-100: var(--syntax-js-soft);
+  --theme-warning-500: var(--syntax-js);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+.btn--style-primary {
+  background-color: var(--syntax-text) !important;
+  color: var(--syntax-bg) !important;
+  border-radius: var(--style-radius-m) !important;
+  font-weight: 500;
+}
+
+.btn--style-secondary {
+  border-radius: var(--style-radius-m) !important;
+  border-color: var(--syntax-border-strong) !important;
+  background-color: var(--syntax-surface) !important;
+  color: var(--syntax-text) !important;
+}
+
+.nav__link--active,
+.nav__link:hover {
+  color: var(--syntax-ts) !important;
+}
+
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid rgba(57, 119, 233, 0.55) !important;
+  outline-offset: 2px;
+}
+
+.card {
+  border-radius: var(--style-radius-l) !important;
+  border: 1px solid var(--syntax-border) !important;
+  background: var(--syntax-surface) !important;
+}
+
+.pill {
+  border-radius: 999px !important;
+}
