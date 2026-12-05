@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { difficultyLabels, uiCopy, type Locale } from "@/lib/i18n";
+import { buildHighlightedSegments, normalizeSearchText } from "@/lib/searchNormalize";
 import Icon from "./Icon";
 import {
   languageCodeToSlug,
@@ -364,15 +365,11 @@ export function Toast({
 }
 
 export function Highlight({ text, query }: { text: string; query: string }) {
-  const trimmed = query.trim();
-  if (!trimmed) return <>{text}</>;
-  const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const regex = new RegExp(`(${escaped})`, "gi");
-  const parts = text.split(regex);
+  const segments = buildHighlightedSegments(text, query);
   return (
     <>
-      {parts.map((part, i) =>
-        i % 2 === 1 ? <mark key={i}>{part}</mark> : <span key={i}>{part}</span>
+      {segments.map((seg, i) =>
+        seg.highlight ? <mark key={i}>{seg.text}</mark> : <span key={i}>{seg.text}</span>
       )}
     </>
   );
@@ -417,13 +414,15 @@ export function SearchModal({
   );
 
   const localResults = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeSearchText(query);
     if (!q) return [];
+    const tokens = q.split(" ").filter(Boolean);
     return publishedTopics.filter((item) => {
       const secTitle = getSectionTitle(item);
-      return `${item.title} ${item.summary} ${secTitle} ${languageCodeToSlug[item.language]}`
-        .toLowerCase()
-        .includes(q);
+      const hay = normalizeSearchText(
+        `${item.title} ${item.summary} ${secTitle} ${languageCodeToSlug[item.language]} ${item.slug}`
+      );
+      return tokens.every((tok) => hay.includes(tok));
     });
   }, [query, publishedTopics, sections]);
 
@@ -624,6 +623,7 @@ export function SearchModal({
             <>
               {renderGroup("js", jsLabel)}
               {renderGroup("ts", tsLabel)}
+              {renderGroup("py", locale === "ar" ? "بايثون" : "Python")}
             </>
           )}
           {query.trim() && results.length === 0 && (

@@ -117,4 +117,33 @@ test.describe("Syntax Docs E2E", () => {
     await page.goto("/en/python/basics/py-variables");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Variables & Dynamic Types");
   });
+
+  test("Sandbox hardening: infinite loop times out, output caps, and storage/network are blocked", async ({
+    page,
+  }) => {
+    await page.goto("/en/playground");
+    const editor = page.getByLabel("Interactive playground editor");
+
+    // Switch to JS
+    await page.getByRole("button", { name: "Language", exact: true }).click();
+    await page.getByRole("option", { name: /JavaScript/ }).click();
+
+    // 1. Infinite loop times out without freezing the page
+    await editor.fill("while (true) {}");
+    await page.getByRole("button", { name: "Run code" }).click();
+    await expect(page.getByText(/Execution timed out/)).toBeVisible({ timeout: 6_000 });
+
+    // 2. Output cap prevents flood from freezing UI
+    await editor.fill("for (let i = 0; i < 2000; i++) console.log(i);");
+    await page.getByRole("button", { name: "Run code" }).click();
+    await expect(page.getByText("... [output truncated]")).toBeVisible({ timeout: 5_000 });
+
+    // 3. Storage, parent, and network access are blocked
+    await editor.fill(
+      'console.log(typeof localStorage, typeof document, typeof window);\ntry { fetch("/api/search?q=a"); } catch (e) { console.log(e.message); }'
+    );
+    await page.getByRole("button", { name: "Run code" }).click();
+    await expect(page.getByText("undefined undefined undefined")).toBeVisible();
+    await expect(page.getByText("Network access is blocked in the sandbox.")).toBeVisible();
+  });
 });

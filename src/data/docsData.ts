@@ -864,7 +864,7 @@ function buildTopic(bp: TopicBlueprint, lang: Language): Topic {
       section: "what-it-is",
       kind: "event-loop",
     });
-  } else if (bp.slug === "closures") {
+  } else if (bp.slug === "scope") {
     blocks.push({
       id: `${lang}-diagram-closures`,
       type: "diagram",

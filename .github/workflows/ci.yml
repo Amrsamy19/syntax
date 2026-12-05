@@ -9,6 +9,9 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      PAYLOAD_SECRET: ci-build-secret-placeholder-32-chars
+      DATABASE_URI: postgresql://postgres:postgres@127.0.0.1:5432/syntax
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -19,9 +22,26 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: npx tsc --noEmit
-      - run: pnpm test
-      - run: npx next build
-        env:
-          PAYLOAD_SECRET: ci-build-secret-placeholder-32-chars
-          DATABASE_URI: postgresql://postgres:postgres@127.0.0.1:5432/syntax
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+      - name: Unit tests with V8 coverage
+        run: npm run test:coverage
+      - name: Build Next.js production bundle
+        run: npx next build
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
+      - name: Install Playwright Chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Install Playwright OS dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      - name: Run Playwright E2E tests
+        run: npx playwright test
+      - name: Run Lighthouse CI
+        run: npx @lhci/cli@0.14.x autorun
+        continue-on-error: true
