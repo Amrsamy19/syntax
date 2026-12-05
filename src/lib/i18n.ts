@@ -4,6 +4,23 @@ export type Locale = "en" | "ar";
 
 export const SUPPORTED_LOCALES: Locale[] = ["en", "ar"];
 
+const LANGUAGE_LABELS: Record<string, Record<Locale, string>> = {
+  js: { en: "JavaScript", ar: "جافاسكربت" },
+  ts: { en: "TypeScript", ar: "تايب سكربت" },
+  py: { en: "Python", ar: "بايثون" },
+  react: { en: "React", ar: "رياكت" },
+  next: { en: "Next.js", ar: "نيكست" },
+  tw: { en: "Tailwind CSS", ar: "تيلويند" },
+  html: { en: "HTML & CSS", ar: "HTML و CSS" },
+  go: { en: "Go", ar: "جو" },
+  rs: { en: "Rust", ar: "رست" },
+  sql: { en: "SQL", ar: "SQL" },
+};
+
+export function getLanguageDisplayName(code: string, locale: Locale): string {
+  return LANGUAGE_LABELS[code]?.[locale] ?? code.toUpperCase();
+}
+
 export const templateSectionLabels: Record<Locale, Record<TemplateSectionKey, string>> = {
   en: {
     "what-it-is": "What it is",

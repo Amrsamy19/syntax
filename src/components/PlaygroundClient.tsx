@@ -10,7 +10,7 @@ import CodeEditor from "./CodeEditor";
 import Icon from "./Icon";
 import { LanguageBadge } from "./UI";
 
-const DEFAULT_SNIPPETS: Record<Language, string> = {
+const DEFAULT_SNIPPETS: Partial<Record<Language, string>> = {
   js: 'console.log("Hello World");',
   ts: 'const message: string = "Hello World";\nconsole.log(message);',
   py: 'message = "Hello World"\nprint(message)',
@@ -28,7 +28,7 @@ const PLAYGROUND_PRESETS: PresetItem[] = [
     id: "hello",
     label: { en: "Hello World", ar: "مرحباً بالعالم" },
     language: "ts",
-    code: DEFAULT_SNIPPETS.ts,
+    code: DEFAULT_SNIPPETS.ts ?? "",
   },
   {
     id: "array-pipeline",
@@ -58,11 +58,15 @@ export default function PlaygroundClient({
   languages: LanguageRecord[];
 }) {
   const copy = uiCopy[locale];
-  const availableLanguages = languages.filter((l) => l.status === "published");
+  const availableLanguages = languages.filter(
+    (l) =>
+      l.status === "published" &&
+      (l.shortCode === "js" || l.shortCode === "ts" || l.shortCode === "py")
+  );
   const [language, setLanguage] = useState<Language>(
     availableLanguages[0]?.shortCode === "ts" ? "ts" : "js"
   );
-  const [code, setCode] = useState(DEFAULT_SNIPPETS[language]);
+  const [code, setCode] = useState(DEFAULT_SNIPPETS[language] ?? "");
   const [running, setRunning] = useState(false);
   const [logs, setLogs] = useState<string[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -115,8 +119,8 @@ export default function PlaygroundClient({
 
   const handleLanguageChange = (nextLang: Language) => {
     setLanguage(nextLang);
-    if (code === DEFAULT_SNIPPETS[language] || !code.trim()) {
-      setCode(DEFAULT_SNIPPETS[nextLang]);
+    if (code === (DEFAULT_SNIPPETS[language] ?? "") || !code.trim()) {
+      setCode(DEFAULT_SNIPPETS[nextLang] ?? "");
     }
     setLogs(null);
     setError(null);

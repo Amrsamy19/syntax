@@ -3,8 +3,34 @@
 // Every programming language organizes topics into: basics, intermediate, advanced.
 // ============================================================================
 
-export type Language = "js" | "ts" | "py";
-export type LanguageSlug = "javascript" | "typescript" | "python";
+import {
+  extraLanguages,
+  extraSections,
+  extraTopics,
+} from "./catalogExpansion";
+
+export type Language =
+  | "js"
+  | "ts"
+  | "py"
+  | "react"
+  | "next"
+  | "tw"
+  | "html"
+  | "go"
+  | "rs"
+  | "sql";
+export type LanguageSlug =
+  | "javascript"
+  | "typescript"
+  | "python"
+  | "react"
+  | "nextjs"
+  | "tailwind"
+  | "html-css"
+  | "go"
+  | "rust"
+  | "sql";
 export type DifficultyLevel = "Beginner" | "Intermediate" | "Advanced";
 export type TopicStatus = "draft" | "published";
 export type TierSlug = "basics" | "intermediate" | "advanced";
@@ -119,7 +145,7 @@ export type TopicBlock =
 
 export type LanguageRecord = {
   slug: LanguageSlug;
-  shortCode: "js" | "ts" | "py";
+  shortCode: Language;
   name: string;
   accentToken: string;
   tagline: string;
@@ -167,12 +193,26 @@ export const languageSlugToCode: Record<LanguageSlug, Language> = {
   javascript: "js",
   typescript: "ts",
   python: "py",
+  react: "react",
+  nextjs: "next",
+  tailwind: "tw",
+  "html-css": "html",
+  go: "go",
+  rust: "rs",
+  sql: "sql",
 };
 
 export const languageCodeToSlug: Record<Language, LanguageSlug> = {
   js: "javascript",
   ts: "typescript",
   py: "python",
+  react: "react",
+  next: "nextjs",
+  tw: "tailwind",
+  html: "html-css",
+  go: "go",
+  rs: "rust",
+  sql: "sql",
 };
 
 export function slugify(value: string): string {
@@ -214,6 +254,7 @@ export const initialLanguages: LanguageRecord[] = [
     description: "A friendly language for data, automation, and the web.",
     status: "published",
   },
+  ...extraLanguages,
 ];
 
 // ============================================================================
@@ -231,6 +272,7 @@ export const initialSections: SectionRecord[] = [
   { slug: "basics", title: "Basics", language: "py", order: 1 },
   { slug: "intermediate", title: "Intermediate", language: "py", order: 2 },
   { slug: "advanced", title: "Advanced", language: "py", order: 3 },
+  ...extraSections,
 ];
 
 export const initialSnippets: SnippetRecord[] = [
@@ -947,4 +989,5 @@ export const initialTopics: Topic[] = [
   ...blueprints.map((bp) => buildTopic(bp, "js")),
   ...blueprints.map((bp) => buildTopic(bp, "ts")),
   ...pythonTopics,
+  ...extraTopics,
 ];

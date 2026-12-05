@@ -16,7 +16,7 @@ import {
 
 export type AppRoute =
   | { kind: "home" }
-  | { kind: "language"; language: "javascript" | "typescript" | "python" }
+  | { kind: "language"; language: LanguageRecord["slug"] }
   | { kind: "topic"; language: Language; sectionSlug: string; topicSlug: string }
   | { kind: "admin" }
   | { kind: "not-found"; path: string };
@@ -35,7 +35,7 @@ export function DifficultyBadge({ level, locale = "en" }: { level: DifficultyLev
   return <span className={`difficulty ${level.toLowerCase()}`}>{difficultyLabels[locale][level]}</span>;
 }
 
-export function LanguageBadge({ language }: { language: "js" | "ts" | "py" }) {
+export function LanguageBadge({ language }: { language: Language }) {
   return <span className={`lang-badge ${language}`}>{language.toUpperCase()}</span>;
 }
 

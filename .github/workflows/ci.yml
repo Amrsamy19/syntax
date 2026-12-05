@@ -9,9 +9,24 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: syntax
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     env:
       PAYLOAD_SECRET: ci-build-secret-placeholder-32-chars
       DATABASE_URI: postgresql://postgres:postgres@127.0.0.1:5432/syntax
+      PAYLOAD_DB_PUSH: "true"
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

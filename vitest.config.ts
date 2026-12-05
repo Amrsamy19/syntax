@@ -8,6 +8,7 @@ export default defineConfig({
     },
   },
   test: {
+    pool: "forks",
     include: ["tests/**/*.test.ts"],
     exclude: ["tests/e2e.spec.ts", "node_modules/**"],
     coverage: {

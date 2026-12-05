@@ -148,7 +148,7 @@ export interface Language {
   id: number;
   name: string;
   slug: string;
-  shortCode: 'js' | 'ts' | 'py';
+  shortCode: 'js' | 'ts' | 'py' | 'react' | 'next' | 'tw' | 'html' | 'go' | 'rs' | 'sql';
   tagline?: string | null;
   description?: string | null;
   status: 'published' | 'coming-soon';

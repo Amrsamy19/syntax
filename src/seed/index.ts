@@ -62,7 +62,7 @@ async function seed() {
         data: {
           name: lang.name,
           slug: lang.slug,
-          shortCode: lang.shortCode,
+          shortCode: lang.shortCode as "js",
           tagline: lang.tagline,
           description: lang.description,
           status: lang.status,
@@ -154,7 +154,7 @@ async function seed() {
         locale: "en",
         data: {
           title: snip.title,
-          language: snip.language,
+          language: snip.language as "js",
           code: snip.code,
           expectedOutput: snip.expectedOutput,
         },
@@ -226,7 +226,7 @@ async function seed() {
             section: block.section,
             title: block.title,
             prompt: block.prompt,
-            language: block.language,
+            language: block.language as "js",
             starterCode: block.starterCode,
             solutionCode: block.solutionCode,
             testCases: block.testCases.map((tc) => ({

@@ -35,6 +35,7 @@
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.0.0",
     "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
     "oxfmt": "^0.76.0",
     "tailwindcss": "^4.0.0",
     "tsx": "^4.23.15",

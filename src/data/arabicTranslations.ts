@@ -1,3 +1,8 @@
+import {
+  extraArabicLanguages,
+  extraArabicReferenceLabels,
+  extraArabicTopics,
+} from "./catalogExpansion";
 import type { TemplateSectionKey } from "./docsData";
 import { pythonArabicReferenceLabels, pythonArabicTopics } from "./pythonData";
 
@@ -20,6 +25,7 @@ export const arabicLanguages: Record<
     tagline: "بسيطة وقوية",
     description: "لغة مرنة وسهلة لعلوم البيانات والأتمتة وتطبيقات الويب.",
   },
+  ...extraArabicLanguages,
 };
 
 export const arabicSections: Record<string, string> = {
@@ -227,6 +233,7 @@ export const arabicTopics: Record<string, ArabicTopicTranslation> = {
     )
   ),
   ...pythonArabicTopics,
+  ...extraArabicTopics,
 };
 
 export const arabicReferenceLabels: Record<string, string[]> = {
@@ -236,4 +243,5 @@ export const arabicReferenceLabels: Record<string, string[]> = {
     )
   ),
   ...pythonArabicReferenceLabels,
+  ...extraArabicReferenceLabels,
 };

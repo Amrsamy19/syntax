@@ -10,7 +10,7 @@ import CodeEditor from "./CodeEditor";
 import Icon from "./Icon";
 import { LanguageBadge } from "./UI";
 
-const MINI_EXAMPLES: Record<Language, { label: string; code: string }> = {
+const MINI_EXAMPLES: Record<"js" | "ts" | "py", { label: string; code: string }> = {
   js: {
     label: "JavaScript",
     code: `const items = ["JS", "TS", "PY"];\nconst upper = items.map((x) => \`✨ \${x}\`);\nconsole.log(upper.join("  •  "));`,
@@ -27,14 +27,14 @@ const MINI_EXAMPLES: Record<Language, { label: string; code: string }> = {
 
 export default function HomeInteractiveShowcase({ locale }: { locale: Locale }) {
   const copy = uiCopy[locale];
-  const [lang, setLang] = useState<Language>("js");
+  const [lang, setLang] = useState<"js" | "ts" | "py">("js");
   const [code, setCode] = useState(MINI_EXAMPLES.js.code);
   const [running, setRunning] = useState(false);
   const [logs, setLogs] = useState<string[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [durationMs, setDurationMs] = useState<number | null>(null);
 
-  const switchLang = (next: Language) => {
+  const switchLang = (next: "js" | "ts" | "py") => {
     setLang(next);
     setCode(MINI_EXAMPLES[next].code);
     setLogs(null);

@@ -2741,6 +2741,39 @@
   color: #ffffff;
 }
 
+.lang-badge.react,
+.lang-badge.tw,
+.lang-badge.go {
+  background: var(--ts);
+  color: #ffffff;
+}
+
+.lang-badge.html,
+.lang-badge.rs {
+  background: var(--js);
+  color: #191a18;
+}
+
+.lang-badge.next {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.lang-badge.sql {
+  background: var(--py);
+  color: #ffffff;
+}
+
+.lang-badge.react,
+.lang-badge.next,
+.lang-badge.tw,
+.lang-badge.html,
+.lang-badge.sql {
+  width: auto;
+  min-width: 28px;
+  padding: 0 6px;
+}
+
 .reading-progress-fill.py {
   background: var(--py);
 }

@@ -237,9 +237,8 @@ export const Topics: CollectionConfig = {
           // Ignore outside Next.js request lifecycle (e.g. CLI seed script).
         }
 
-        try {
-          const pool = (req?.payload?.db as { pool?: { query: (sql: string, params: unknown[]) => Promise<unknown> } })?.pool;
-          if (!pool || !doc?.id) return;
+        const pool = (req?.payload?.db as { pool?: { query: (sql: string, params: unknown[]) => Promise<unknown> } })?.pool;
+        if (pool && doc?.id) {
           const loc = req?.locale === "ar" ? "ar" : "en";
           const blockText = Array.isArray(doc.blocks)
             ? doc.blocks
@@ -252,12 +251,15 @@ export const Topics: CollectionConfig = {
           const textCol = loc === "ar" ? "search_text_ar" : "search_text_en";
           const vecCol = loc === "ar" ? "search_vector_ar" : "search_vector_en";
           const dict = loc === "ar" ? "simple" : "english";
-          await pool.query(
-            `UPDATE "topics" SET "${textCol}" = $1, "${vecCol}" = to_tsvector('${dict}', $1) WHERE "id" = $2`,
-            [norm, doc.id]
-          );
-        } catch {
-          // Ignore if search columns have not been migrated yet.
+          // Run after Payload's outer transaction commits to avoid row-lock deadlocks.
+          setTimeout(() => {
+            void pool
+              .query(
+                `UPDATE "topics" SET "${textCol}" = $1, "${vecCol}" = to_tsvector('${dict}', $1) WHERE "id" = $2`,
+                [norm, doc.id]
+              )
+              .catch(() => {});
+          }, 50);
         }
       },
     ],

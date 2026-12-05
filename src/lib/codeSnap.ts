@@ -1,9 +1,16 @@
 import type { Language } from "@/data/docsData";
 
-const GRADIENTS: Record<Language, [string, string]> = {
+const GRADIENTS: Partial<Record<Language, [string, string]>> = {
   js: ["#f7b733", "#fc4a1a"],
   ts: ["#4e8df5", "#1d4ed8"],
   py: ["#34d399", "#059669"],
+  react: ["#38bdf8", "#0284c7"],
+  next: ["#4b5563", "#111827"],
+  tw: ["#2dd4bf", "#0f766e"],
+  html: ["#fb923c", "#ea580c"],
+  go: ["#22d3ee", "#0891b2"],
+  rs: ["#f97316", "#c2410c"],
+  sql: ["#818cf8", "#4338ca"],
 };
 
 const KEYWORDS = new Set([
@@ -133,7 +140,7 @@ export function exportCodeSnap({
   ctx.scale(dpr, dpr);
 
   // Outer gradient backdrop
-  const [c1, c2] = GRADIENTS[language] ?? GRADIENTS.ts;
+  const [c1, c2] = GRADIENTS[language] ?? ["#4e8df5", "#1d4ed8"];
   const grad = ctx.createLinearGradient(0, 0, totalWidth, totalHeight);
   grad.addColorStop(0, c1);
   grad.addColorStop(1, c2);

@@ -81,21 +81,47 @@ export async function getDocsData(
       };
     }
 
-    const languages: LanguageRecord[] = langsRes.docs.map((doc) => ({
-      slug: doc.slug as LanguageRecord["slug"],
-      shortCode: doc.shortCode as LanguageRecord["shortCode"],
-      name: doc.name,
-      accentToken:
-        doc.shortCode === "ts" ? "--ts" : doc.shortCode === "py" ? "--py" : "--js",
-      tagline: doc.tagline || "",
-      description: doc.description || "",
-      status: doc.status as LanguageRecord["status"],
-    }));
+const VALID_LANG_CODES = new Set<Language>([
+  "js",
+  "ts",
+  "py",
+  "react",
+  "next",
+  "tw",
+  "html",
+  "go",
+  "rs",
+  "sql",
+]);
+
+function normalizeLangCode(code: unknown): Language {
+  return typeof code === "string" && VALID_LANG_CODES.has(code as Language)
+    ? (code as Language)
+    : "js";
+}
+
+function accentTokenFor(code: Language): string {
+  if (code === "ts" || code === "react" || code === "tw" || code === "go") return "--ts";
+  if (code === "py" || code === "sql") return "--py";
+  return "--js";
+}
+
+    const languages: LanguageRecord[] = langsRes.docs.map((doc) => {
+      const code = normalizeLangCode(doc.shortCode);
+      return {
+        slug: doc.slug as LanguageRecord["slug"],
+        shortCode: code,
+        name: doc.name,
+        accentToken: accentTokenFor(code),
+        tagline: doc.tagline || "",
+        description: doc.description || "",
+        status: doc.status as LanguageRecord["status"],
+      };
+    });
 
     const sections: SectionRecord[] = secsRes.docs.map((doc) => {
       const langObj = typeof doc.language === "object" ? doc.language : null;
-      const langCode: Language =
-        langObj?.shortCode === "ts" ? "ts" : langObj?.shortCode === "py" ? "py" : "js";
+      const langCode = normalizeLangCode(langObj?.shortCode);
       return {
         slug: doc.slug,
         title: doc.title,
@@ -108,8 +134,7 @@ export async function getDocsData(
       topicsRes.docs.map(async (doc) => {
         const langObj = typeof doc.language === "object" ? doc.language : null;
         const secObj = typeof doc.section === "object" ? doc.section : null;
-        const langCode: Language =
-          langObj?.shortCode === "ts" ? "ts" : langObj?.shortCode === "py" ? "py" : "js";
+        const langCode = normalizeLangCode(langObj?.shortCode);
         const related = Array.isArray(doc.relatedTopics)
           ? doc.relatedTopics
               .map((r) => (typeof r === "object" && r ? r.slug : null))
@@ -181,8 +206,7 @@ export async function getDocsData(
 
                 if (raw.blockType === "snippetRef" && typeof raw.snippet === "object" && raw.snippet) {
                   const snip = raw.snippet;
-                  const snipLang: Language =
-                    snip.language === "ts" ? "ts" : snip.language === "py" ? "py" : "js";
+                  const snipLang = normalizeLangCode(snip.language);
                   const html = await highlightCode(snip.code || "", snipLang);
                   return {
                     id: blockId,

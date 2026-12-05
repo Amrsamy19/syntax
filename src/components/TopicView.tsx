@@ -7,7 +7,7 @@ import {
   type SectionRecord,
   type Topic,
 } from "@/data/docsData";
-import { templateSectionLabels, uiCopy, type Locale } from "@/lib/i18n";
+import { getLanguageDisplayName, templateSectionLabels, uiCopy, type Locale } from "@/lib/i18n";
 import ConceptDiagram from "./ConceptDiagram";
 import Icon from "./Icon";
 import {
@@ -38,18 +38,7 @@ export default function TopicView({
 
   const copy = uiCopy[locale];
   const secLabels = templateSectionLabels[locale];
-  const langLabel =
-    topic.language === "js"
-      ? locale === "ar"
-        ? "جافاسكربت"
-        : "JavaScript"
-      : topic.language === "py"
-        ? locale === "ar"
-          ? "بايثون"
-          : "Python"
-        : locale === "ar"
-          ? "تايب سكربت"
-          : "TypeScript";
+  const langLabel = getLanguageDisplayName(topic.language, locale);
 
   const sectionTitle =
     sections.find((s) => s.language === topic.language && s.slug === topic.sectionSlug)?.title ??

@@ -12,9 +12,10 @@ import type {
 } from "@/data/docsData";
 import { languageCodeToSlug, templateSections } from "@/data/docsData";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
-import { templateSectionLabels, uiCopy, type Locale } from "@/lib/i18n";
+import { getLanguageDisplayName, templateSectionLabels, uiCopy, type Locale } from "@/lib/i18n";
 import { executeInSandbox, runChallengeInSandbox, type ChallengeSandboxResult } from "@/lib/sandboxRunner";
 import { exportCodeSnap } from "@/lib/codeSnap";
+import { pushProgressToCloud, syncProgressFromCloud } from "@/lib/progressSync";
 import CodeEditor from "./CodeEditor";
 import Icon from "./Icon";
 import { CodeBlock, LanguageSwitch } from "./UI";
@@ -143,6 +144,7 @@ export function LanguageProgress({
       }
     };
     sync();
+    void syncProgressFromCloud();
     window.addEventListener("syntax-learned-changed", sync);
     return () => window.removeEventListener("syntax-learned-changed", sync);
   }, [language, topicSlugs]);
@@ -256,7 +258,10 @@ export function InteractiveCode({
   const [predictStatus, setPredictStatus] = useState<"idle" | "match" | "miss">("idle");
   const [compare, setCompare] = useState(false);
 
-  const canCompare = language !== "py" && Boolean(jsPlain || jsCode.length) && Boolean(tsPlain || tsCode.length);
+  const isJsOrTs = language === "js" || language === "ts";
+  const isRunnable = isJsOrTs || activeLang === "py";
+  const canCompare =
+    isJsOrTs && Boolean(jsPlain || jsCode.length) && Boolean(tsPlain || tsCode.length);
   const jsText =
     jsPlain ?? jsCode.map((line) => line.map((t) => t.text).join("")).join("\n");
   const tsText =
@@ -353,7 +358,7 @@ export function InteractiveCode({
               {filename}.{activeLang} (playbox)
             </span>
             <div className="code-actions">
-              {activeLang !== "py" && <LanguageSwitch language={activeLang} onChange={handleLangChange} />}
+              {isJsOrTs && <LanguageSwitch language={activeLang} onChange={handleLangChange} />}
               <button
                 type="button"
                 className={`copy-button ${copied ? "copied" : ""}`}
@@ -383,7 +388,7 @@ export function InteractiveCode({
               {filename}.{activeLang}
             </span>
             <div className="code-actions">
-              {activeLang !== "py" && <LanguageSwitch language={activeLang} onChange={handleLangChange} />}
+              {isJsOrTs && <LanguageSwitch language={activeLang} onChange={handleLangChange} />}
               <button
                 type="button"
                 className={`copy-button ${copied ? "copied" : ""}`}
@@ -412,25 +417,29 @@ export function InteractiveCode({
 
       <div className={`interactive-code-actions ${compare && canCompare ? "is-compare" : ""}`}>
         <div className="interactive-code-btns">
-          <button
-            type="button"
-            className="btn-primary btn-compact"
-            onClick={runInSandbox}
-            disabled={running}
-          >
-            {running ? (activeLang === "py" ? copy.loadingPython : copy.runningCode) : copy.runCode}
-          </button>
-          <button
-            type="button"
-            className="btn-secondary btn-compact"
-            onClick={() => {
-              setCompare(false);
-              setEditing((v) => !v);
-            }}
-          >
-            <Icon name="edit" size={16} />
-            <span>{editing ? copy.readMode : copy.tryIt}</span>
-          </button>
+          {isRunnable && (
+            <button
+              type="button"
+              className="btn-primary btn-compact"
+              onClick={runInSandbox}
+              disabled={running}
+            >
+              {running ? (activeLang === "py" ? copy.loadingPython : copy.runningCode) : copy.runCode}
+            </button>
+          )}
+          {isRunnable && (
+            <button
+              type="button"
+              className="btn-secondary btn-compact"
+              onClick={() => {
+                setCompare(false);
+                setEditing((v) => !v);
+              }}
+            >
+              <Icon name="edit" size={16} />
+              <span>{editing ? copy.readMode : copy.tryIt}</span>
+            </button>
+          )}
           {canCompare && (
             <button
               type="button"
@@ -732,12 +741,18 @@ export function BookmarkButton({ topicKey, locale = "en" }: { topicKey: string; 
   const copy = uiCopy[locale];
 
   useEffect(() => {
-    try {
-      const list = JSON.parse(localStorage.getItem("syntax-bookmarked-topics") || "[]") as string[];
-      setSaved(list.includes(topicKey));
-    } catch {
-      setSaved(false);
-    }
+    const sync = () => {
+      try {
+        const list = JSON.parse(localStorage.getItem("syntax-bookmarked-topics") || "[]") as string[];
+        setSaved(list.includes(topicKey));
+      } catch {
+        setSaved(false);
+      }
+    };
+    sync();
+    void syncProgressFromCloud();
+    window.addEventListener("syntax-bookmarks-changed", sync);
+    return () => window.removeEventListener("syntax-bookmarks-changed", sync);
   }, [topicKey]);
 
   const toggle = () => {
@@ -747,6 +762,7 @@ export function BookmarkButton({ topicKey, locale = "en" }: { topicKey: string; 
       localStorage.setItem("syntax-bookmarked-topics", JSON.stringify(next));
       setSaved(!saved);
       window.dispatchEvent(new Event("syntax-bookmarks-changed"));
+      void pushProgressToCloud();
     } catch {}
   };
 
@@ -779,12 +795,18 @@ export function MarkAsLearnedButton({
   const copy = uiCopy[locale];
 
   useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem("syntax-learned-topics") || "[]") as string[];
-      setLearned(saved.includes(topicKey));
-    } catch {
-      setLearned(false);
-    }
+    const sync = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("syntax-learned-topics") || "[]") as string[];
+        setLearned(saved.includes(topicKey));
+      } catch {
+        setLearned(false);
+      }
+    };
+    sync();
+    void syncProgressFromCloud();
+    window.addEventListener("syntax-learned-changed", sync);
+    return () => window.removeEventListener("syntax-learned-changed", sync);
   }, [topicKey]);
 
   const toggle = () => {
@@ -800,6 +822,7 @@ export function MarkAsLearnedButton({
         window.setTimeout(() => setJustCelebrated(false), 500);
       }
       window.dispatchEvent(new Event("syntax-learned-changed"));
+      void pushProgressToCloud();
     } catch {}
   };
 
@@ -856,6 +879,7 @@ export function TopicInteractiveChrome({
       }
     };
     sync();
+    void syncProgressFromCloud();
     window.addEventListener("syntax-learned-changed", sync);
     return () => window.removeEventListener("syntax-learned-changed", sync);
   }, []);
@@ -890,18 +914,7 @@ export function TopicInteractiveChrome({
 
   const copy = uiCopy[locale];
   const secLabels = templateSectionLabels[locale];
-  const langLabel =
-    topic.language === "js"
-      ? locale === "ar"
-        ? "جافاسكربت"
-        : "JavaScript"
-      : topic.language === "py"
-        ? locale === "ar"
-          ? "بايثون"
-          : "Python"
-        : locale === "ar"
-          ? "تايب سكربت"
-          : "TypeScript";
+  const langLabel = getLanguageDisplayName(topic.language, locale);
 
   const renderSidebar = (inDrawer = false) => (
     <>
@@ -913,7 +926,7 @@ export function TopicInteractiveChrome({
               <Icon name="x" size={18} />
             </button>
           </div>
-          {topic.language !== "py" && (
+          {(topic.language === "js" || topic.language === "ts") && (
             <div className="drawer-language">
               <span>{copy.docLanguageLabel}</span>
               <LanguageSwitch language={topic.language} onChange={switchLanguage} compact />

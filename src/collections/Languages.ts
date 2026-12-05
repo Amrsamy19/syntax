@@ -34,6 +34,13 @@ export const Languages: CollectionConfig = {
         { label: "JS", value: "js" },
         { label: "TS", value: "ts" },
         { label: "PY", value: "py" },
+        { label: "REACT", value: "react" },
+        { label: "NEXT", value: "next" },
+        { label: "TW", value: "tw" },
+        { label: "HTML", value: "html" },
+        { label: "GO", value: "go" },
+        { label: "RS", value: "rs" },
+        { label: "SQL", value: "sql" },
       ],
     },
     {
