@@ -263,6 +263,7 @@ export default function PlaygroundClient({
                   })
                 }
               >
+                <Icon name="camera" size={16} />
                 <span>{copy.exportSnap}</span>
               </button>
               <button

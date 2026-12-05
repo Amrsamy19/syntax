@@ -10,7 +10,13 @@ import { encodePlaygroundSnippet } from "@/lib/snippetShare";
 import Icon from "./Icon";
 import { LanguageBadge } from "./UI";
 
-export default function CheatSheetsClient({ locale }: { locale: Locale }) {
+export default function CheatSheetsClient({
+  locale,
+  highlightedHtml = {},
+}: {
+  locale: Locale;
+  highlightedHtml?: Record<string, string>;
+}) {
   const copy = uiCopy[locale];
   const [filter, setFilter] = useState<"all" | Language>("all");
   const [query, setQuery] = useState("");
@@ -116,6 +122,7 @@ export default function CheatSheetsClient({ locale }: { locale: Locale }) {
                         })
                       }
                     >
+                      <Icon name="camera" size={14} />
                       <span>{copy.exportSnap}</span>
                     </button>
                     <button
@@ -128,9 +135,16 @@ export default function CheatSheetsClient({ locale }: { locale: Locale }) {
                     </button>
                   </div>
                 </div>
-                <pre className="compare-pre">
-                  <code>{card.code}</code>
-                </pre>
+                {highlightedHtml[card.id] ? (
+                  <div
+                    className="shiki-body cheatsheet-code-body"
+                    dangerouslySetInnerHTML={{ __html: highlightedHtml[card.id] }}
+                  />
+                ) : (
+                  <pre className="compare-pre">
+                    <code>{card.code}</code>
+                  </pre>
+                )}
               </div>
             </article>
           );

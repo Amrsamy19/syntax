@@ -2329,6 +2329,11 @@
   min-width: 0;
 }
 
+.shiki-body pre.shiki code > span {
+  display: inline;
+  min-height: 0;
+}
+
 [data-theme="dark"] .shiki-body .shiki,
 [data-theme="dark"] .shiki-body .shiki span {
   color: var(--shiki-dark) !important;
@@ -2945,6 +2950,25 @@
 
 .cheatsheet-card .compare-pre {
   flex: 1;
+}
+
+.cheatsheet-code-body {
+  flex: 1;
+  background: var(--code-surface);
+}
+
+.cheatsheet-code-body .shiki {
+  margin: 0;
+  padding: var(--space-16) var(--space-24) !important;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-x: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cheatsheet-code-body .shiki code {
+  min-width: 0;
 }
 
 @media print {

@@ -454,7 +454,8 @@ export function InteractiveCode({
               })
             }
           >
-            {copy.exportSnap}
+            <Icon name="camera" size={14} />
+            <span>{copy.exportSnap}</span>
           </button>
           {editing && draftCode !== activePlain && (
             <button

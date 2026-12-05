@@ -75,7 +75,11 @@ console.log(unique, counts.get("ts"));`,
       en: "Derive partial, picked, omitted, and record types from interfaces.",
       ar: "اشتقاق أنواع جزئية أو منتقاة أو سجلات من الواجهات الموجودة.",
     },
-    code: `interface User { id: string; name: string; email: string; }
+    code: `interface User {
+  id: string;
+  name: string;
+  email: string;
+}
 type UserPatch = Partial<User>;
 type UserPreview = Pick<User, "id" | "name">;
 type UserWithoutEmail = Omit<User, "email">;
@@ -90,7 +94,10 @@ console.log(preview);`,
       en: "Write reusable functions that preserve exact caller property types.",
       ar: "كتابة دوال قابلة لإعادة الاستخدام تحافظ على دقة أنواع الخصائص.",
     },
-    code: `function getProp<T, K extends keyof T>(obj: T, key: K): T[K] {
+    code: `function getProp<T, K extends keyof T>(
+  obj: T,
+  key: K
+): T[K] {
   return obj[key];
 }
 console.log(getProp({ lang: "ts", topics: 12 }, "lang"));`,
