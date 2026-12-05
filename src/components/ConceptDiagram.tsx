@@ -172,15 +172,12 @@ export default function ConceptDiagram({
           <span className="kicker">
             {copy.diagramStepPrefix} {stepIdx + 1} / {config.steps.length}
           </span>
-          <h3 className="type-h3" style={{ marginTop: 4 }}>
-            {title || config.heading[locale]}
-          </h3>
+          <h3 className="type-h3 mt-1">{title || config.heading[locale]}</h3>
         </div>
-        <div style={{ display: "flex", gap: "var(--space-8)", flexWrap: "wrap" }}>
+        <div className="inline-actions-wrap">
           <button
             type="button"
-            className="btn-secondary"
-            style={{ minHeight: 36, fontSize: "12px" }}
+            className="btn-secondary action-btn-compact"
             disabled={stepIdx === 0}
             onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
           >
@@ -188,8 +185,7 @@ export default function ConceptDiagram({
           </button>
           <button
             type="button"
-            className="btn-primary"
-            style={{ minHeight: 36, fontSize: "12px" }}
+            className="btn-primary action-btn-compact"
             disabled={stepIdx === config.steps.length - 1}
             onClick={() => setStepIdx((i) => Math.min(config.steps.length - 1, i + 1))}
           >
@@ -198,8 +194,7 @@ export default function ConceptDiagram({
           {stepIdx > 0 && (
             <button
               type="button"
-              className="btn-secondary"
-              style={{ minHeight: 36, fontSize: "12px" }}
+              className="btn-secondary action-btn-compact"
               onClick={() => setStepIdx(0)}
             >
               {copy.diagramReset}
@@ -208,10 +203,8 @@ export default function ConceptDiagram({
         </div>
       </div>
 
-      <p style={{ fontSize: "14px", fontWeight: 600, marginBottom: 4 }}>{step.title[locale]}</p>
-      <p style={{ fontSize: "13px", color: "var(--text-muted)", marginBottom: "var(--space-16)" }}>
-        {step.caption[locale]}
-      </p>
+      <p className="text-sm font-semibold mb-1">{step.title[locale]}</p>
+      <p className="text-[13px] text-text-muted mb-4">{step.caption[locale]}</p>
 
       <div className="concept-diagram-grid">
         {step.boxes.map((box) => (

@@ -31,55 +31,25 @@ export default function CheatSheetsClient({ locale }: { locale: Locale }) {
   };
 
   return (
-    <main id="main-content" className="content-section" style={{ paddingTop: "var(--space-48)" }}>
-      <div style={{ marginBottom: "var(--space-24)" }}>
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "flex-end",
-            justifyContent: "space-between",
-            gap: "var(--space-16)",
-          }}
-        >
+    <main id="main-content" className="content-section page-section-top">
+      <div className="mb-6">
+        <div className="page-header-row">
           <div>
             <span className="kicker">{copy.cheatSheetsNav}</span>
-            <h1 className="type-h1" style={{ marginTop: "var(--space-8)" }}>
-              {copy.cheatSheetsTitle}
-            </h1>
-            <p
-              style={{
-                marginTop: "var(--space-8)",
-                color: "var(--text-muted)",
-                fontSize: "17px",
-                maxWidth: 640,
-              }}
-            >
-              {copy.cheatSheetsSubtitle}
-            </p>
+            <h1 className="type-h1 mt-2">{copy.cheatSheetsTitle}</h1>
+            <p className="page-subtitle">{copy.cheatSheetsSubtitle}</p>
           </div>
           <button
             type="button"
-            className="btn-secondary no-print"
-            style={{ minHeight: 40, fontSize: "13px" }}
+            className="btn-secondary btn-print no-print"
             onClick={() => window.print()}
           >
             <span>{copy.printCheatSheet}</span>
           </button>
         </div>
 
-        <div
-          className="no-print"
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "var(--space-12)",
-            marginTop: "var(--space-24)",
-          }}
-        >
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-8)" }}>
+        <div className="toolbar-bar no-print">
+          <div className="filter-pills">
             {(["all", "js", "ts", "py"] as const).map((lang) => {
               const count =
                 lang === "all"
@@ -89,8 +59,7 @@ export default function CheatSheetsClient({ locale }: { locale: Locale }) {
                 <button
                   key={lang}
                   type="button"
-                  className={filter === lang ? "btn-primary" : "btn-secondary"}
-                  style={{ minHeight: 38, fontSize: "13px" }}
+                  className={`${filter === lang ? "btn-primary" : "btn-secondary"} btn-pill`}
                   onClick={() => setFilter(lang)}
                 >
                   <span>
@@ -107,17 +76,7 @@ export default function CheatSheetsClient({ locale }: { locale: Locale }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={copy.searchCheatSheets}
             aria-label={copy.searchCheatSheets}
-            style={{
-              minHeight: 38,
-              minWidth: 240,
-              flex: "0 1 320px",
-              padding: "6px 12px",
-              borderRadius: "var(--radius-md)",
-              border: "1px solid var(--border-strong)",
-              background: "var(--surface)",
-              color: "var(--text)",
-              fontSize: "13px",
-            }}
+            className="filter-search-input"
           />
         </div>
       </div>
@@ -130,20 +89,11 @@ export default function CheatSheetsClient({ locale }: { locale: Locale }) {
           })}`;
           return (
             <article key={card.id} className="cheatsheet-card animate-fade-up">
-              <div style={{ display: "flex", alignItems: "center", gap: "var(--space-12)" }}>
+              <div className="cheatsheet-card-header">
                 <LanguageBadge language={card.language} />
                 <h2 className="type-h3">{card.title[locale]}</h2>
               </div>
-              <p
-                style={{
-                  marginTop: "var(--space-8)",
-                  marginBottom: "var(--space-16)",
-                  fontSize: "14px",
-                  color: "var(--text-muted)",
-                }}
-              >
-                {card.description[locale]}
-              </p>
+              <p className="cheatsheet-card-desc">{card.description[locale]}</p>
 
               <div className={`code-shell ${card.language}`}>
                 <div className="code-toolbar">
@@ -151,11 +101,7 @@ export default function CheatSheetsClient({ locale }: { locale: Locale }) {
                     {card.id}.{card.language}
                   </span>
                   <div className="code-actions no-print">
-                    <Link
-                      href={playHref}
-                      className="copy-button"
-                      style={{ textDecoration: "none" }}
-                    >
+                    <Link href={playHref} className="copy-button no-underline">
                       <Icon name="external-link" size={14} />
                       <span>{copy.openInPlayground}</span>
                     </Link>

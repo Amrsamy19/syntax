@@ -1,107 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
-
-:root {
-  color-scheme: light;
-
-  /* Semantic colors */
-  --bg: #fafaf8;
-  --surface: #ffffff;
-  --surface-2: #f5f5f1;
-  --text: #20211e;
-  --text-muted: #585a54;
-  --border: #e4e4de;
-  --border-strong: #d5d6ce;
-
-  --js: #e8a20c;
-  --js-soft: #fff8df;
-  --js-dark: #805708;
-
-  --ts: #3977e9;
-  --ts-soft: #edf4ff;
-  --ts-dark: #2453a6;
-
-  --py: #2b8a5b;
-  --py-soft: #ecf8f1;
-  --py-dark: #1d6240;
-
-  --success: #277c59;
-  --success-soft: #edf8f2;
-
-  --code-surface: #f4f4f0;
-  --code-border: #cfd0c8;
-  --code-text: #2b2d29;
-
-  /* Syntax colors */
-  --keyword: #8b3fb0;
-  --string: #99700b;
-  --number: #196c70;
-  --comment: #62665f;
-  --function: #285ba7;
-
-  /* Spacing (4px base scale) */
-  --space-4: 4px;
-  --space-8: 8px;
-  --space-12: 12px;
-  --space-16: 16px;
-  --space-24: 24px;
-  --space-32: 32px;
-  --space-48: 48px;
-  --space-64: 64px;
-  --space-96: 96px;
-
-  /* Radius */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
-  --radius-full: 999px;
-
-  /* Elevation */
-  --shadow-none: none;
-  --shadow-card-hover: 0 14px 35px rgba(35, 36, 31, 0.07);
-  --shadow-popover: 0 30px 90px rgba(0, 0, 0, 0.28);
-
-  /* Focus ring */
-  --focus-ring: 3px solid color-mix(in srgb, var(--ts) 55%, transparent);
-}
-
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg: #121311;
-  --surface: #191a18;
-  --surface-2: #20211e;
-  --text: #f1f1eb;
-  --text-muted: #b8bab1;
-  --border: #2e302b;
-  --border-strong: #3c3e38;
-
-  --js: #e8a20c;
-  --js-soft: #2b2414;
-  --js-dark: #f5be43;
-
-  --ts: #3977e9;
-  --ts-soft: #18243a;
-  --ts-dark: #75a5ff;
-
-  --py: #44b97f;
-  --py-soft: #14291f;
-  --py-dark: #78dfb0;
-
-  --success: #65b992;
-  --success-soft: #182820;
-
-  --code-surface: #20221f;
-  --code-border: #474a43;
-  --code-text: #e4e6df;
-
-  --keyword: #d69bf0;
-  --string: #f0c76e;
-  --number: #7ed1ca;
-  --comment: #a8aca2;
-  --function: #8db8ff;
-}
+@import "./styles/tokens.css";
 
 @layer base {
   * {
@@ -3056,5 +2955,67 @@
   }
   .cheatsheet-card {
     break-inside: avoid;
+  }
+}
+
+/* Reusable Tailwind-backed component classes */
+@layer components {
+  .page-section-top {
+    padding-top: var(--space-48);
+  }
+
+  .page-header-row {
+    @apply flex flex-wrap items-end justify-between gap-4;
+  }
+
+  .page-subtitle {
+    @apply mt-2 text-[17px] text-text-muted max-w-[640px];
+  }
+
+  .toolbar-bar {
+    @apply mt-6 flex flex-wrap items-center justify-between gap-3;
+  }
+
+  .filter-pills {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .btn-pill {
+    min-height: 38px;
+    font-size: 13px;
+  }
+
+  .btn-print {
+    min-height: 40px;
+    font-size: 13px;
+  }
+
+  .filter-search-input {
+    min-height: 38px;
+    min-width: 240px;
+    flex: 0 1 320px;
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  .cheatsheet-card-header {
+    @apply flex items-center gap-3;
+  }
+
+  .cheatsheet-card-desc {
+    @apply mt-2 mb-4 text-sm text-text-muted;
+  }
+
+  .action-btn-compact {
+    min-height: 36px;
+    font-size: 12px;
+  }
+
+  .inline-actions-wrap {
+    @apply flex flex-wrap items-center gap-2;
   }
 }
