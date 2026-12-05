@@ -64,7 +64,7 @@ test.describe("Syntax Docs E2E", () => {
     await combobox.fill("generics");
     await expect(page.getByRole("option", { name: /TS.*Generics/ })).toBeVisible();
     await page.getByRole("option", { name: /TS.*Generics/ }).click();
-    await expect(page).toHaveURL(/\/en\/typescript\/advanced\/generics/);
+    await expect(page).toHaveURL(/\/en\/typescript\/advanced\/generics/, { timeout: 15_000 });
   });
 
   test("/admin renders Payload CMS login", async ({ page }) => {

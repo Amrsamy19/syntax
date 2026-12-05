@@ -85,7 +85,8 @@ export async function getDocsData(
       slug: doc.slug as LanguageRecord["slug"],
       shortCode: doc.shortCode as LanguageRecord["shortCode"],
       name: doc.name,
-      accentToken: doc.shortCode === "ts" ? "--ts" : "--js",
+      accentToken:
+        doc.shortCode === "ts" ? "--ts" : doc.shortCode === "py" ? "--py" : "--js",
       tagline: doc.tagline || "",
       description: doc.description || "",
       status: doc.status as LanguageRecord["status"],
@@ -93,7 +94,8 @@ export async function getDocsData(
 
     const sections: SectionRecord[] = secsRes.docs.map((doc) => {
       const langObj = typeof doc.language === "object" ? doc.language : null;
-      const langCode: Language = langObj?.shortCode === "ts" ? "ts" : "js";
+      const langCode: Language =
+        langObj?.shortCode === "ts" ? "ts" : langObj?.shortCode === "py" ? "py" : "js";
       return {
         slug: doc.slug,
         title: doc.title,
@@ -106,7 +108,8 @@ export async function getDocsData(
       topicsRes.docs.map(async (doc) => {
         const langObj = typeof doc.language === "object" ? doc.language : null;
         const secObj = typeof doc.section === "object" ? doc.section : null;
-        const langCode: Language = langObj?.shortCode === "ts" ? "ts" : "js";
+        const langCode: Language =
+          langObj?.shortCode === "ts" ? "ts" : langObj?.shortCode === "py" ? "py" : "js";
         const related = Array.isArray(doc.relatedTopics)
           ? doc.relatedTopics
               .map((r) => (typeof r === "object" && r ? r.slug : null))
@@ -178,7 +181,8 @@ export async function getDocsData(
 
                 if (raw.blockType === "snippetRef" && typeof raw.snippet === "object" && raw.snippet) {
                   const snip = raw.snippet;
-                  const snipLang: Language = snip.language === "ts" ? "ts" : "js";
+                  const snipLang: Language =
+                    snip.language === "ts" ? "ts" : snip.language === "py" ? "py" : "js";
                   const html = await highlightCode(snip.code || "", snipLang);
                   return {
                     id: blockId,
