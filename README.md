@@ -1,6 +1,6 @@
 # Syntax
 
-[![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![CI](https://github.com/Amrsamy19/syntax/actions/workflows/ci.yml/badge.svg)](https://github.com/Amrsamy19/syntax/actions/workflows/ci.yml)
 [![Vitest Coverage](https://img.shields.io/badge/Coverage-39.1%25_V8-277c59)](#testing--ci)
 [![Bilingual](https://img.shields.io/badge/Locales-EN_%2B_AR_RTL-3977e9)](#features)
 
@@ -40,8 +40,10 @@ flowchart LR
 
 ## Run Locally
 
-1. **Install dependencies**:
+1. **Clone & install dependencies**:
    ```bash
+   git clone https://github.com/Amrsamy19/syntax.git
+   cd syntax
    pnpm install
    ```
 2. **Configure environment** (`.env`):
@@ -66,7 +68,7 @@ flowchart LR
 Every push and PR to `main` runs [.github/workflows/ci.yml](.github/workflows/ci.yml):
 1. **Typecheck**: `npx tsc --noEmit`
 2. **Unit & Security Tests with V8 Coverage** (`npm run test:coverage` — **15/15** tests passing across `tests/docs.test.ts`, `tests/security.test.ts`, and `tests/search.test.ts`):
-   - Overall measured V8 coverage: **39.06% Stmts / 43.76% Branch / 38.71% Lines** (`96.0%` data, `80.0%` `/api/transpile`, `95.2%` `searchEngine`, `100%` `i18n`).
+   - Overall measured V8 coverage: **39.06% Stmts / 43.76% Branch / 38.71% Lines** (`96.0%` data, `95.45%` `transpileRateLimit`, `71.05%` `/api/transpile`, `95.23%` `searchEngine`, `100%` `i18n`).
 3. **Production Build**: `npx next build`
-4. **Playwright E2E** (`npx playwright test`): Responsive zero-overflow checks (`320px`, `768px`, `1024px`, `1440px`), JS/TS/Python topics, Arabic RTL, `⌘K` search, `/admin`, Playground, Compare mode, Coding Challenges, Visual Diagrams, Cheat Sheets, and Sandbox Hardening (timeouts, truncation, network/storage isolation).
+4. **Playwright E2E** (`npx playwright test` — **8/8** passing): Responsive zero-overflow checks (`320px`, `768px`, `1024px`, `1440px`), JS/TS/Python topics, Arabic RTL, `⌘K` search, `/admin`, Playground, Compare mode, Coding Challenges, Visual Diagrams, Cheat Sheets, and Sandbox Hardening (timeouts, truncation, network/storage isolation).
 5. **Lighthouse CI** (`.lighthouserc.json`): Budgets for Performance ≥ 90 and Accessibility ≥ 95 across `/en`, `/ar`, `/en/playground`, and `/en/cheatsheets`.
